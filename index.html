@@ -627,17 +627,74 @@
           <label for="newTagName" class="block text-xs font-bold">Añadir nueva etiqueta</label>
           <span id="tagAssignTargetHint" class="hidden text-[11px] font-bold text-mist-600 dark:text-mist-300"></span>
         </div>
-        <div class="flex gap-2">
+        <div class="flex items-center gap-2 min-w-0">
           <input id="newTagName" type="text" required placeholder="Ej. Fade / Degradado, Tendencia..."
-            class="flex-1 px-3 py-2 rounded-xl text-sm bg-white dark:bg-studio-darkCard border border-studio-lightBorder dark:border-studio-darkBorder focus:ring-2 focus:ring-mist-500 focus:outline-none" />
-          <select id="newTagColor" class="studio-select px-3 py-2 rounded-xl text-xs font-bold bg-white dark:bg-studio-darkCard border border-studio-lightBorder dark:border-studio-darkBorder focus:ring-2 focus:ring-mist-500 focus:outline-none cursor-pointer">
-            <option value="emerald">Bruma Acero</option>
-            <option value="amber">Contraste Negro/Blanco</option>
-            <option value="indigo">Pizarra Fría</option>
-            <option value="sky">Hielo Studio</option>
-            <option value="purple">Grafito</option>
-            <option value="rose">Carmesí</option>
-          </select>
+            class="flex-1 min-w-0 px-3 py-2 rounded-xl text-sm bg-white dark:bg-studio-darkCard border border-studio-lightBorder dark:border-studio-darkBorder focus:ring-2 focus:ring-mist-500 focus:outline-none" />
+
+          <!-- Custom Color Dropdown: Compact trigger button + auto-sized full-width popup menu -->
+          <div id="colorDropdownWrapper" class="relative shrink-0">
+            <input type="hidden" id="newTagColor" value="emerald" />
+            <button id="colorDropdownBtn" type="button" aria-haspopup="listbox" aria-expanded="false"
+              class="w-32 sm:w-36 flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-xs font-bold bg-white dark:bg-studio-darkCard border border-studio-lightBorder dark:border-studio-darkBorder hover:border-mist-500 dark:hover:border-mist-400 text-black dark:text-white focus:ring-2 focus:ring-mist-500 focus:outline-none transition-all">
+              <span class="flex items-center gap-2 min-w-0">
+                <span id="colorDropdownDot" class="w-2.5 h-2.5 rounded-full bg-mist-400 border border-mist-600/50 shrink-0"></span>
+                <span id="colorDropdownLabel" class="truncate">Bruma Acero</span>
+              </span>
+              <i data-lucide="chevron-down" id="colorDropdownChevron" class="w-3.5 h-3.5 text-mist-600 dark:text-mist-400 transition-transform duration-200 shrink-0"></i>
+            </button>
+
+            <div id="colorDropdownMenu" role="listbox"
+              class="hidden absolute right-0 mt-1.5 w-max min-w-[215px] rounded-2xl bg-studio-lightCard dark:bg-studio-darkCard border border-studio-lightBorder dark:border-studio-darkBorder mist-card-shadow p-1.5 z-50 space-y-1">
+              <button type="button" data-color-value="emerald" data-color-label="Bruma Acero" data-dot-class="bg-mist-400 border border-mist-600/50"
+                class="color-option-btn w-full flex items-center justify-between gap-3 px-3 py-2 rounded-xl text-xs font-bold bg-mist-400/25 text-black dark:text-white whitespace-nowrap transition-all">
+                <span class="flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-mist-400 border border-mist-600/50 shrink-0"></span>
+                  <span>Bruma Acero</span>
+                </span>
+                <i data-lucide="check" class="color-check w-3.5 h-3.5 text-mist-600 dark:text-mist-400 shrink-0"></i>
+              </button>
+              <button type="button" data-color-value="amber" data-color-label="Contraste Negro/Blanco" data-dot-class="bg-black dark:bg-white border border-mist-400/60"
+                class="color-option-btn w-full flex items-center justify-between gap-3 px-3 py-2 rounded-xl text-xs font-medium text-black dark:text-white hover:bg-studio-lightWell dark:hover:bg-studio-darkWell whitespace-nowrap transition-all">
+                <span class="flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-black dark:bg-white border border-mist-400/60 shrink-0"></span>
+                  <span>Contraste Negro/Blanco</span>
+                </span>
+                <i data-lucide="check" class="color-check w-3.5 h-3.5 text-mist-600 dark:text-mist-400 shrink-0 hidden"></i>
+              </button>
+              <button type="button" data-color-value="indigo" data-color-label="Pizarra Fría" data-dot-class="bg-mist-600 border border-mist-400/50"
+                class="color-option-btn w-full flex items-center justify-between gap-3 px-3 py-2 rounded-xl text-xs font-medium text-black dark:text-white hover:bg-studio-lightWell dark:hover:bg-studio-darkWell whitespace-nowrap transition-all">
+                <span class="flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-mist-600 border border-mist-400/50 shrink-0"></span>
+                  <span>Pizarra Fría</span>
+                </span>
+                <i data-lucide="check" class="color-check w-3.5 h-3.5 text-mist-600 dark:text-mist-400 shrink-0 hidden"></i>
+              </button>
+              <button type="button" data-color-value="sky" data-color-label="Hielo Studio" data-dot-class="bg-mist-200 dark:bg-mist-800 border border-mist-500/50"
+                class="color-option-btn w-full flex items-center justify-between gap-3 px-3 py-2 rounded-xl text-xs font-medium text-black dark:text-white hover:bg-studio-lightWell dark:hover:bg-studio-darkWell whitespace-nowrap transition-all">
+                <span class="flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-mist-200 dark:bg-mist-800 border border-mist-500/50 shrink-0"></span>
+                  <span>Hielo Studio</span>
+                </span>
+                <i data-lucide="check" class="color-check w-3.5 h-3.5 text-mist-600 dark:text-mist-400 shrink-0 hidden"></i>
+              </button>
+              <button type="button" data-color-value="purple" data-color-label="Grafito" data-dot-class="bg-neutral-700 border border-neutral-400/50"
+                class="color-option-btn w-full flex items-center justify-between gap-3 px-3 py-2 rounded-xl text-xs font-medium text-black dark:text-white hover:bg-studio-lightWell dark:hover:bg-studio-darkWell whitespace-nowrap transition-all">
+                <span class="flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-neutral-700 border border-neutral-400/50 shrink-0"></span>
+                  <span>Grafito</span>
+                </span>
+                <i data-lucide="check" class="color-check w-3.5 h-3.5 text-mist-600 dark:text-mist-400 shrink-0 hidden"></i>
+              </button>
+              <button type="button" data-color-value="rose" data-color-label="Carmesí" data-dot-class="bg-rose-500 border border-rose-400/60"
+                class="color-option-btn w-full flex items-center justify-between gap-3 px-3 py-2 rounded-xl text-xs font-medium text-black dark:text-white hover:bg-studio-lightWell dark:hover:bg-studio-darkWell whitespace-nowrap transition-all">
+                <span class="flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-500 border border-rose-400/60 shrink-0"></span>
+                  <span>Carmesí</span>
+                </span>
+                <i data-lucide="check" class="color-check w-3.5 h-3.5 text-mist-600 dark:text-mist-400 shrink-0 hidden"></i>
+              </button>
+            </div>
+          </div>
         </div>
         <button type="submit" class="w-full py-2.5 rounded-xl text-xs font-extrabold bg-black hover:bg-neutral-800 text-white dark:bg-white dark:hover:bg-mist-100 dark:text-black border border-mist-400/50 mist-cta-shadow transition-all">
           + Crear y Guardar Etiqueta
@@ -2831,6 +2888,55 @@
           sortDropdownBtn.setAttribute('aria-expanded', 'false');
           sortDropdownChevron.classList.remove('rotate-180');
         }
+
+        const colorWrapper = document.getElementById('colorDropdownWrapper');
+        if (colorWrapper && !colorWrapper.contains(e.target)) {
+          colorDropdownMenu.classList.add('hidden');
+          colorDropdownBtn.setAttribute('aria-expanded', 'false');
+          colorDropdownChevron.classList.remove('rotate-180');
+        }
+      });
+
+      // Custom tag color dropdown listeners
+      const colorDropdownBtn = document.getElementById('colorDropdownBtn');
+      const colorDropdownMenu = document.getElementById('colorDropdownMenu');
+      const colorDropdownChevron = document.getElementById('colorDropdownChevron');
+      const colorDropdownLabel = document.getElementById('colorDropdownLabel');
+      const colorDropdownDot = document.getElementById('colorDropdownDot');
+      const newTagColorInput = document.getElementById('newTagColor');
+
+      function setTagColorOption(value, label, dotClass) {
+        newTagColorInput.value = value;
+        colorDropdownLabel.textContent = label;
+        colorDropdownDot.className = `w-2.5 h-2.5 rounded-full ${dotClass} shrink-0`;
+
+        document.querySelectorAll('.color-option-btn').forEach((btn) => {
+          const isSelected = btn.dataset.colorValue === value;
+          const checkIcon = btn.querySelector('.color-check');
+          if (isSelected) {
+            btn.className = 'color-option-btn w-full flex items-center justify-between gap-3 px-3 py-2 rounded-xl text-xs font-bold bg-mist-400/25 text-black dark:text-white whitespace-nowrap transition-all';
+            if (checkIcon) checkIcon.classList.remove('hidden');
+          } else {
+            btn.className = 'color-option-btn w-full flex items-center justify-between gap-3 px-3 py-2 rounded-xl text-xs font-medium text-black dark:text-white hover:bg-studio-lightWell dark:hover:bg-studio-darkWell whitespace-nowrap transition-all';
+            if (checkIcon) checkIcon.classList.add('hidden');
+          }
+        });
+      }
+
+      colorDropdownBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isHidden = colorDropdownMenu.classList.toggle('hidden');
+        colorDropdownBtn.setAttribute('aria-expanded', String(!isHidden));
+        colorDropdownChevron.classList.toggle('rotate-180', !isHidden);
+      });
+
+      document.querySelectorAll('.color-option-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          setTagColorOption(btn.dataset.colorValue, btn.dataset.colorLabel, btn.dataset.dotClass);
+          colorDropdownMenu.classList.add('hidden');
+          colorDropdownBtn.setAttribute('aria-expanded', 'false');
+          colorDropdownChevron.classList.remove('rotate-180');
+        });
       });
 
       // 9. Search input & pagination listeners
@@ -2954,6 +3060,9 @@
         });
 
         nameInput.value = '';
+        colorDropdownMenu.classList.add('hidden');
+        colorDropdownBtn.setAttribute('aria-expanded', 'false');
+        colorDropdownChevron.classList.remove('rotate-180');
         const targetShortcode = state.pendingTagAssignShortcode;
         state.pendingTagAssignShortcode = null;
 
