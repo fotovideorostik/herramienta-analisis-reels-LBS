@@ -1,7 +1,7 @@
 {
   "version": "1.0",
   "studio": "Loza Barber Studio",
-  "lastUpdated": "2026-12-12T21:54:03.820Z",
+  "lastUpdated": "2026-12-12T21:54:27.041Z",
   "security": {
     "editorPasswordHash": "5398d733690ac405f1932b3660fa4f33278181cd3edd5408ace633eab7118073"
   },
@@ -299,12 +299,13 @@
       "comment": "Love me - Drake edit top funnel, inicio -> resultado",
       "guestComment": "",
       "tags": [
-        "top-funnel"
+        "top-funnel",
+        "factible"
       ],
       "reviewed": true,
       "likes": null,
       "views": null,
-      "updatedAt": "2026-12-12T21:54:02.893Z"
+      "updatedAt": "2026-12-12T21:54:26.122Z"
     }
   ]
 }
