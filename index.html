@@ -1,0 +1,3018 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Loza Barber Studio — Análisis de Reels</title>
+
+  <!-- Vectorized LBS Monogram Favicon (Exact geometry + High-Contrast Black/White + Saturated Mist #89aeb5 border) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='3' y='3' width='94' height='94' rx='22' fill='%23050505' stroke='%2389aeb5' stroke-width='5'/%3E%3Cg transform='translate(14 14) scale(0.72)' fill='%23ffffff' fill-rule='evenodd'%3E%3Cpath d='M80.8 0.5H64.5C50.2 0.5 42.6 8.2 41.8 19.5C41.4 24.4 42.8 27.6 44.5 29.5H63.8C59.4 26.5 57.6 23.2 58.3 19.2C59.0 16.2 61.8 15.5 65.8 15.5H77.6L80.8 0.5Z'/%3E%3Cpath d='M24.5 0.5H39.8L28.2 57.5H37.5L42.5 34.0H67.5C80.2 34.0 86.0 40.2 84.4 49.4C83.5 54.6 80.3 58.0 76.2 59.5C82.4 61.6 85.6 66.8 84.1 75.2C81.8 88.0 73.0 99.3 58.5 99.3H28.5L33.8 74.5H15.3L27.4 16.0H21.2L24.5 0.5ZM52.2 47.2L50.8 53.8H63.0C67.2 53.8 69.2 52.3 69.6 50.4C70.0 48.5 68.2 47.2 64.2 47.2H52.2ZM48.2 66.8L45.5 79.5H60.0C66.8 79.5 69.9 76.6 70.5 72.9C71.1 69.2 68.3 66.8 62.2 66.8H48.2Z'/%3E%3C/g%3E%3C/svg%3E" />
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Suppress Tailwind CDN dev-only console notice in single-file production deployment -->
+  <script>
+    (function () {
+      const origWarn = console.warn;
+      console.warn = function (...args) {
+        if (typeof args[0] === 'string' && args[0].includes('cdn.tailwindcss.com should not be used in production')) {
+          return;
+        }
+        origWarn.apply(console, args);
+      };
+    })();
+  </script>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            /* Saturated #a9bcc0 architectural mist scale */
+            mist: {
+              50: '#f4f8f9',
+              100: '#e6eff1',
+              200: '#cde0e4',
+              300: '#a9bcc0',
+              400: '#89aeb5',
+              500: '#6e9aa3',
+              600: '#537f88',
+              700: '#42666e',
+              800: '#365359',
+              900: '#2d4449',
+            },
+            studio: {
+              lightBg: '#f8fafa',
+              lightCard: '#ffffff',
+              lightWell: '#eef3f4',
+              lightBorder: '#c9d7da',
+              darkBg: '#040404',
+              darkCard: '#0c0e0f',
+              darkWell: '#070809',
+              darkBorder: '#242d30',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    /* Custom scrollbar with saturated #a9bcc0 mist tone */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(137, 174, 181, 0.38);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(110, 154, 163, 0.68);
+    }
+
+    /* Hide scrollbar utility for horizontal tab bar */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Subtle architectural shading passing through saturated #a9bcc0 (#89aeb5 / #6e9aa3) */
+    .mist-card-shadow {
+      box-shadow:
+        0 10px 28px -12px rgba(110, 154, 163, 0.28),
+        0 2px 6px -1px rgba(0, 0, 0, 0.08);
+    }
+    html.dark .mist-card-shadow {
+      box-shadow:
+        0 14px 34px -14px rgba(137, 174, 181, 0.22),
+        0 0 0 1px rgba(137, 174, 181, 0.08);
+    }
+
+    .mist-cta-shadow {
+      box-shadow: 0 8px 22px -6px rgba(110, 154, 163, 0.52);
+    }
+    html.dark .mist-cta-shadow {
+      box-shadow: 0 8px 24px -6px rgba(137, 174, 181, 0.42);
+    }
+
+    .mist-header-shadow {
+      box-shadow: 0 6px 24px -10px rgba(110, 154, 163, 0.24);
+    }
+    html.dark .mist-header-shadow {
+      box-shadow: 0 8px 28px -12px rgba(137, 174, 181, 0.18);
+    }
+
+    /* Adaptive Instagram Reel Studio Frame */
+    .reel-iframe-wrapper {
+      position: relative;
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+    .reel-iframe-wrapper iframe {
+      border: 0 !important;
+      border-radius: 0.75rem;
+      width: 100%;
+      height: 100%;
+      background: #08090a;
+      color-scheme: dark;
+      transition: filter 0.25s ease, opacity 0.25s ease;
+    }
+    html.dark .reel-iframe-wrapper.dim-ambient iframe {
+      filter: brightness(0.92) contrast(1.04);
+    }
+
+    /* Custom Studio Select Styling */
+    .studio-select {
+      appearance: none;
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236e9aa3' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 0.65rem center;
+      background-size: 0.95rem 0.95rem;
+      padding-right: 2.1rem !important;
+    }
+    html.dark .studio-select option {
+      background-color: #0c0e0f;
+      color: #ffffff;
+    }
+    html:not(.dark) .studio-select option {
+      background-color: #ffffff;
+      color: #050505;
+    }
+  </style>
+</head>
+<body class="bg-studio-lightBg text-black dark:bg-studio-darkBg dark:text-white font-sans antialiased min-h-screen flex flex-col transition-colors duration-200 selection:bg-[#89aeb5]/35 selection:text-black dark:selection:text-white">
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="sticky top-0 z-40 backdrop-blur-xl bg-white/90 dark:bg-[#040404]/90 border-b border-studio-lightBorder dark:border-studio-darkBorder mist-header-shadow">
+    <div id="headerInner" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 gap-3">
+
+        <!-- Brand Logo (Vectorized LBS Monogram + High-Contrast Typography) -->
+        <div id="headerBrand" class="flex items-center gap-3 min-w-0">
+          <div class="w-10 h-10 rounded-xl bg-black text-white dark:bg-white dark:text-black border border-mist-400/60 dark:border-mist-300/70 mist-cta-shadow flex items-center justify-center p-1.5 shrink-0 transition-colors">
+            <!-- Vectorized Loza Barber Studio Monogram (Exact match) -->
+            <svg viewBox="0 0 100 100" class="w-full h-full" fill="currentColor" fill-rule="evenodd" aria-label="Loza Barber Studio Logo">
+              <path d="M80.8 0.5H64.5C50.2 0.5 42.6 8.2 41.8 19.5C41.4 24.4 42.8 27.6 44.5 29.5H63.8C59.4 26.5 57.6 23.2 58.3 19.2C59.0 16.2 61.8 15.5 65.8 15.5H77.6L80.8 0.5Z" />
+              <path d="M24.5 0.5H39.8L28.2 57.5H37.5L42.5 34.0H67.5C80.2 34.0 86.0 40.2 84.4 49.4C83.5 54.6 80.3 58.0 76.2 59.5C82.4 61.6 85.6 66.8 84.1 75.2C81.8 88.0 73.0 99.3 58.5 99.3H28.5L33.8 74.5H15.3L27.4 16.0H21.2L24.5 0.5ZM52.2 47.2L50.8 53.8H63.0C67.2 53.8 69.2 52.3 69.6 50.4C70.0 48.5 68.2 47.2 64.2 47.2H52.2ZM48.2 66.8L45.5 79.5H60.0C66.8 79.5 69.9 76.6 70.5 72.9C71.1 69.2 68.3 66.8 62.2 66.8H48.2Z" />
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <h1 class="text-sm sm:text-base lg:text-lg font-black tracking-tight uppercase truncate">Loza Barber <span class="text-mist-600 dark:text-mist-400">Studio</span></h1>
+              <span class="hidden xl:inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-mist-400/20 text-black dark:text-mist-300 border border-mist-400/45 shrink-0">
+                Reels Lab
+              </span>
+            </div>
+            <p class="text-[11px] text-neutral-600 dark:text-mist-300/80 hidden sm:block truncate">Análisis de Reels • Filtro @lozabarberstudio activo</p>
+          </div>
+        </div>
+
+        <!-- Global Action Controls -->
+        <div id="headerActions" class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+
+          <!-- Role Switcher Pill (Invitado vs Editor) -->
+          <button id="btnRoleSwitch" type="button"
+            class="flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl text-xs font-bold border whitespace-nowrap shrink-0 transition-all bg-mist-400/20 hover:bg-mist-400/30 text-black dark:text-white border-mist-500/45"
+            title="Cambiar entre modo Invitado y Editor de vídeos">
+            <i data-lucide="lock" id="roleIcon" class="w-4 h-4 shrink-0 text-mist-600 dark:text-mist-400"></i>
+            <span id="roleBadgeText" class="btn-label hidden sm:inline">Invitado</span>
+          </button>
+
+          <!-- GitHub Connection Status Pill -->
+          <button id="btnOpenGithubModal" type="button"
+            class="flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl text-xs font-bold border whitespace-nowrap shrink-0 transition-all bg-white hover:bg-mist-100/70 dark:bg-studio-darkCard dark:hover:bg-mist-900/40 text-black dark:text-white border-studio-lightBorder dark:border-studio-darkBorder"
+            title="Configurar conexión con GitHub y manifest.json">
+            <span id="ghStatusDot" class="w-2 h-2 rounded-full bg-mist-500 animate-pulse shrink-0"></span>
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+            </svg>
+            <span id="ghStatusText" class="btn-label hidden md:inline">GitHub</span>
+          </button>
+
+          <!-- Manual Sync Button -->
+          <button id="btnSyncNow" type="button"
+            class="p-2.5 rounded-xl text-black dark:text-white bg-white dark:bg-studio-darkCard hover:bg-mist-100/70 dark:hover:bg-mist-900/40 border border-studio-lightBorder dark:border-studio-darkBorder whitespace-nowrap shrink-0 transition-all"
+            title="Sincronizar manifest.json desde GitHub">
+            <i data-lucide="refresh-cw" id="syncIcon" class="w-4 h-4 shrink-0"></i>
+          </button>
+
+          <!-- Upload WhatsApp Chat CTA (Visible ONLY in Video Editor Mode) -->
+          <button id="btnOpenUploadModal" type="button"
+            class="hidden items-center justify-center gap-1.5 px-2.5 sm:px-3.5 py-2 rounded-xl text-xs font-extrabold bg-black text-white hover:bg-neutral-800 dark:bg-white dark:text-black dark:hover:bg-mist-100 border border-mist-400/50 mist-cta-shadow active:scale-[0.98] whitespace-nowrap shrink-0 transition-all"
+            title="Importar chat de WhatsApp (.txt)">
+            <i data-lucide="upload" class="w-4 h-4 stroke-[2.25] shrink-0"></i>
+            <span class="btn-label hidden sm:inline">Importar</span>
+          </button>
+
+          <!-- Pertinent Day / Night Mode Toggle Pill -->
+          <button id="btnToggleTheme" type="button"
+            class="flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl text-xs font-bold bg-white dark:bg-studio-darkCard hover:bg-mist-100/80 dark:hover:bg-mist-900/40 text-black dark:text-white border border-studio-lightBorder dark:border-studio-darkBorder mist-card-shadow whitespace-nowrap shrink-0 transition-all"
+            title="Alternar entre Modo Diurno (Blanco puro) y Modo Nocturno (Negro absoluto)">
+            <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-mist-300 shrink-0"></i>
+            <i data-lucide="moon" class="w-4 h-4 block dark:hidden text-black shrink-0"></i>
+            <span class="btn-label hidden lg:inline dark:hidden">Diurno</span>
+            <span class="btn-label hidden lg:dark:inline text-mist-300">Nocturno</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- NAVIGATION TABS -->
+      <nav class="flex items-center gap-1 sm:gap-2 overflow-x-auto no-scrollbar pt-1 -mb-px" aria-label="Secciones de Reels">
+        <button data-tab="reviews" class="tab-btn group flex items-center gap-2 px-4 py-3 text-sm font-extrabold border-b-2 border-black dark:border-white text-black dark:text-white whitespace-nowrap transition-all">
+          <i data-lucide="film" class="w-4 h-4 text-mist-600 dark:text-mist-400"></i>
+          <span>Reviews</span>
+          <span id="badgeReviews" class="px-2 py-0.5 text-xs font-bold rounded-full bg-black text-white dark:bg-white dark:text-black border border-mist-400/40">0</span>
+        </button>
+
+        <button data-tab="commented" class="tab-btn group flex items-center gap-2 px-4 py-3 text-sm font-medium border-b-2 border-transparent text-neutral-600 hover:text-black dark:text-mist-300/75 dark:hover:text-white whitespace-nowrap transition-all">
+          <i data-lucide="message-square-check" class="w-4 h-4"></i>
+          <span>Comentados</span>
+          <span id="badgeCommented" class="px-2 py-0.5 text-xs font-semibold rounded-full bg-mist-100 dark:bg-mist-900/50 text-black dark:text-mist-200 border border-mist-300/50 dark:border-mist-700/60">0</span>
+        </button>
+
+        <button data-tab="all" class="tab-btn group flex items-center gap-2 px-4 py-3 text-sm font-medium border-b-2 border-transparent text-neutral-600 hover:text-black dark:text-mist-300/75 dark:hover:text-white whitespace-nowrap transition-all">
+          <i data-lucide="database" class="w-4 h-4"></i>
+          <span>Todos los Reels</span>
+          <span id="badgeAll" class="px-2 py-0.5 text-xs font-semibold rounded-full bg-mist-100 dark:bg-mist-900/50 text-black dark:text-mist-200 border border-mist-300/50 dark:border-mist-700/60">0</span>
+        </button>
+
+        <!-- Pestaña discreta para Reels eliminados (conservados en manifest.json) -->
+        <button data-tab="deleted" title="Archivo de Reels eliminados"
+          class="tab-btn group ml-auto flex items-center gap-1.5 px-2.5 py-3 text-xs font-medium border-b-2 border-transparent text-neutral-500 hover:text-black dark:text-mist-300/60 dark:hover:text-white opacity-70 hover:opacity-100 whitespace-nowrap transition-all">
+          <i data-lucide="archive-x" class="w-3.5 h-3.5"></i>
+          <span class="hidden md:inline">Eliminados</span>
+          <span id="badgeDeleted" class="px-1.5 py-0.5 text-[10px] rounded-full bg-mist-100 dark:bg-mist-900/40 text-neutral-600 dark:text-mist-300">0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT AREA -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <!-- Banner Alert if GitHub PAT is not configured yet -->
+    <div id="setupBanner" class="mb-6 p-4 rounded-2xl bg-gradient-to-r from-mist-400/20 via-mist-300/15 to-transparent border border-mist-500/45 mist-card-shadow flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div class="flex items-start gap-3">
+        <div class="p-2.5 rounded-xl bg-black text-white dark:bg-white dark:text-black border border-mist-400/50 shrink-0 mt-0.5">
+          <i data-lucide="key-round" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h2 class="text-sm font-extrabold text-black dark:text-white">Conecta tu llave PAT para sincronizar <code class="text-mist-600 dark:text-mist-300">Loza Barber Studio</code> en GitHub</h2>
+          <p class="text-xs text-neutral-700 dark:text-mist-200/85 mt-0.5">
+            Añade tu <strong>Personal Access Token (PAT)</strong> para guardar nuevos chats de WhatsApp, notas y etiquetas en <code class="px-1.5 py-0.5 rounded bg-mist-200/70 dark:bg-mist-900/60 font-mono text-black dark:text-white">manifest.json</code>.
+          </p>
+        </div>
+      </div>
+      <button onclick="openGithubModal()" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-black hover:bg-neutral-800 text-white dark:bg-white dark:hover:bg-mist-100 dark:text-black border border-mist-400/50 mist-cta-shadow shrink-0 transition-all">
+        Introducir PAT
+      </button>
+    </div>
+
+    <!-- FILTER, SORT & TAG MANAGEMENT TOOLBAR -->
+    <section class="mb-6 p-4 rounded-2xl bg-studio-lightCard dark:bg-studio-darkCard border border-studio-lightBorder dark:border-studio-darkBorder mist-card-shadow space-y-4">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+
+        <!-- Search Input -->
+        <div class="relative flex-1">
+          <i data-lucide="search" class="w-4 h-4 text-mist-600 dark:text-mist-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+          <input id="searchInput" type="text" placeholder="Buscar por nota de editor o invitado, remitente o ID del Reel..."
+            class="w-full pl-10 pr-4 py-2.5 rounded-xl text-sm bg-studio-lightWell dark:bg-studio-darkWell text-black dark:text-white placeholder:text-neutral-500 dark:placeholder:text-mist-300/50 border border-studio-lightBorder dark:border-studio-darkBorder focus:outline-none focus:ring-2 focus:ring-mist-500 dark:focus:ring-mist-400 transition-all" />
+        </div>
+
+        <!-- Sort & View Controls -->
+        <div class="flex flex-wrap items-center gap-2.5">
+          <!-- Custom Styled Studio Sort Dropdown -->
+          <div id="sortDropdownWrapper" class="relative">
+            <input type="hidden" id="sortSelect" value="newest" />
+            <button id="sortDropdownBtn" type="button" aria-haspopup="listbox" aria-expanded="false"
+              class="flex items-center justify-between gap-2.5 bg-studio-lightWell dark:bg-studio-darkWell hover:border-mist-500 dark:hover:border-mist-400 border border-studio-lightBorder dark:border-studio-darkBorder rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-bold text-black dark:text-white transition-all focus:outline-none focus:ring-2 focus:ring-mist-500/50">
+              <span class="flex items-center gap-2">
+                <i data-lucide="arrow-up-down" class="w-4 h-4 text-mist-600 dark:text-mist-400 shrink-0"></i>
+                <span class="text-xs text-neutral-600 dark:text-mist-300/75 font-medium hidden sm:inline">Orden:</span>
+                <span id="sortDropdownLabel">Reciente a antiguo</span>
+              </span>
+              <i data-lucide="chevron-down" id="sortDropdownChevron" class="w-4 h-4 text-mist-600 dark:text-mist-400 transition-transform duration-200 shrink-0"></i>
+            </button>
+
+            <div id="sortDropdownMenu" role="listbox"
+              class="hidden absolute right-0 sm:left-0 mt-2 w-60 rounded-2xl bg-studio-lightCard dark:bg-studio-darkCard border border-studio-lightBorder dark:border-studio-darkBorder mist-card-shadow p-1.5 z-30 space-y-1">
+              <button type="button" data-sort-value="uncommented_first" data-sort-label="Sin comentar primero"
+                class="hidden sort-option-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-black dark:text-white hover:bg-studio-lightWell dark:hover:bg-studio-darkWell transition-all">
+                <span>Sin comentar primero</span>
+                <i data-lucide="check" class="sort-check w-4 h-4 text-mist-600 dark:text-mist-400 hidden"></i>
+              </button>
+              <button type="button" data-sort-value="likes_desc" data-sort-label="Más likes"
+                class="sort-option-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-black dark:text-white hover:bg-studio-lightWell dark:hover:bg-studio-darkWell transition-all">
+                <span class="flex items-center gap-2"><i data-lucide="heart" class="w-3.5 h-3.5 text-mist-600 dark:text-mist-400"></i> Más likes</span>
+                <i data-lucide="check" class="sort-check w-4 h-4 text-mist-600 dark:text-mist-400 hidden"></i>
+              </button>
+              <button type="button" data-sort-value="views_desc" data-sort-label="Más visitas"
+                class="sort-option-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-black dark:text-white hover:bg-studio-lightWell dark:hover:bg-studio-darkWell transition-all">
+                <span class="flex items-center gap-2"><i data-lucide="eye" class="w-3.5 h-3.5 text-mist-600 dark:text-mist-400"></i> Más visitas</span>
+                <i data-lucide="check" class="sort-check w-4 h-4 text-mist-600 dark:text-mist-400 hidden"></i>
+              </button>
+              <button type="button" data-sort-value="newest" data-sort-label="Reciente a antiguo"
+                class="sort-option-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-mist-400/25 text-black dark:text-white transition-all">
+                <span>Reciente a antiguo</span>
+                <i data-lucide="check" class="sort-check w-4 h-4 text-mist-600 dark:text-mist-400"></i>
+              </button>
+              <button type="button" data-sort-value="oldest" data-sort-label="Antiguo a reciente"
+                class="sort-option-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-black dark:text-white hover:bg-studio-lightWell dark:hover:bg-studio-darkWell transition-all">
+                <span>Antiguo a reciente</span>
+                <i data-lucide="check" class="sort-check w-4 h-4 text-mist-600 dark:text-mist-400 hidden"></i>
+              </button>
+              <button type="button" data-sort-value="commented_first" data-sort-label="Comentados primero"
+                class="sort-option-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-black dark:text-white hover:bg-studio-lightWell dark:hover:bg-studio-darkWell transition-all">
+                <span>Comentados primero</span>
+                <i data-lucide="check" class="sort-check w-4 h-4 text-mist-600 dark:text-mist-400 hidden"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Manage Global Tags Button -->
+          <button id="btnOpenTagManager" type="button"
+            class="flex items-center gap-1.5 px-3 py-2.5 rounded-xl text-xs font-bold bg-studio-lightWell hover:bg-mist-200/70 dark:bg-studio-darkWell dark:hover:bg-mist-900/40 text-black dark:text-white border border-studio-lightBorder dark:border-studio-darkBorder transition-all">
+            <i data-lucide="tags" class="w-4 h-4 text-mist-600 dark:text-mist-400"></i>
+            <span>Gestionar Etiquetas</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Tag Filter Bar -->
+      <div class="flex items-center gap-2 flex-wrap pt-2.5 border-t border-studio-lightBorder dark:border-studio-darkBorder">
+        <span class="text-xs font-semibold text-neutral-600 dark:text-mist-300/80 mr-1 flex items-center gap-1">
+          <i data-lucide="filter" class="w-3.5 h-3.5 text-mist-600 dark:text-mist-400"></i> Filtrar etiquetas:
+        </span>
+        <div id="tagFilterContainer" class="flex items-center gap-1.5 flex-wrap">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- STATS & ACTIVE VIEW HEADER -->
+    <div class="flex items-center justify-between mb-4">
+      <div>
+        <h2 id="viewTitle" class="text-lg font-black tracking-tight text-black dark:text-white">Revisión de Reels</h2>
+        <p id="viewSubtitle" class="text-xs text-neutral-600 dark:text-mist-300/80">Visualiza cada Reel pendiente, añade etiquetas y guarda tus notas al instante.</p>
+      </div>
+      <div id="resultsCounter" class="text-xs font-bold px-3 py-1.5 rounded-xl bg-white dark:bg-studio-darkCard border border-studio-lightBorder dark:border-studio-darkBorder mist-card-shadow text-black dark:text-white tabular-nums">
+        Mostrando 0 Reels
+      </div>
+    </div>
+
+    <!-- REELS FEED CONTAINER -->
+    <div id="reelsFeedContainer" class="space-y-6">
+      <!-- Reel cards rendered here -->
+    </div>
+
+    <!-- LOAD MORE PAGINATION BUTTON -->
+    <div id="loadMoreWrapper" class="hidden mt-8 text-center">
+      <button id="btnLoadMore" type="button"
+        class="px-6 py-3 rounded-xl text-sm font-extrabold bg-studio-lightCard dark:bg-studio-darkCard border border-studio-lightBorder dark:border-studio-darkBorder hover:border-black dark:hover:border-white mist-card-shadow text-black dark:text-white transition-all">
+        Cargar más Reels
+      </button>
+    </div>
+
+    <!-- EMPTY STATE -->
+    <div id="emptyState" class="hidden py-16 px-4 text-center rounded-3xl bg-studio-lightCard dark:bg-studio-darkCard border border-dashed border-studio-lightBorder dark:border-studio-darkBorder mist-card-shadow">
+      <div class="w-16 h-16 rounded-2xl bg-black text-white dark:bg-white dark:text-black border border-mist-400/50 mist-cta-shadow flex items-center justify-center mx-auto mb-4">
+        <i data-lucide="video-off" class="w-8 h-8"></i>
+      </div>
+      <h3 class="text-base font-black text-black dark:text-white">No hay Reels en esta vista</h3>
+      <p id="emptyStateDesc" class="text-sm text-neutral-600 dark:text-mist-300/80 max-w-md mx-auto mt-1">
+        Importa un archivo <code class="font-mono">.txt</code> exportado de WhatsApp para extraer automáticamente todos los Reels de Instagram (excluyendo los de Loza Barber Studio).
+      </p>
+      <div class="mt-6 flex flex-wrap justify-center gap-3">
+        <button id="btnEmptyUpload" onclick="openUploadModal()" class="hidden px-4 py-2.5 rounded-xl text-sm font-extrabold bg-black hover:bg-neutral-800 text-white dark:bg-white dark:hover:bg-mist-100 dark:text-black border border-mist-400/50 mist-cta-shadow transition-all">
+          Subir chat de WhatsApp (.txt)
+        </button>
+        <button id="btnEmptyUnlockEditor" onclick="openRoleModal()" class="px-4 py-2.5 rounded-xl text-sm font-extrabold bg-black hover:bg-neutral-800 text-white dark:bg-white dark:hover:bg-mist-100 dark:text-black border border-mist-400/50 mist-cta-shadow transition-all">
+          Acceso Editor de vídeos
+        </button>
+        <button id="btnResetFilters" onclick="resetFilters()" class="hidden px-4 py-2.5 rounded-xl text-sm font-bold bg-mist-200/70 dark:bg-mist-900/50 text-black dark:text-white border border-mist-400/40 transition-all">
+          Limpiar filtros
+        </button>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 1: GITHUB REPOSITORY & PAT CONFIGURATION                        -->
+  <!-- ===================================================================== -->
+  <div id="githubModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="bg-studio-lightCard dark:bg-studio-darkCard border border-studio-lightBorder dark:border-studio-darkBorder mist-card-shadow rounded-3xl max-w-lg w-full p-6 space-y-5 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="p-2 rounded-xl bg-black text-white dark:bg-white dark:text-black border border-mist-400/50">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+            </svg>
+          </div>
+          <div>
+            <h3 class="text-base font-black">Persistencia en GitHub</h3>
+            <p class="text-xs text-neutral-600 dark:text-mist-300/80">Lee y actualiza <code class="font-mono">manifest.json</code> en tu repositorio</p>
+          </div>
+        </div>
+        <button onclick="closeModal('githubModal')" class="p-2 rounded-xl hover:bg-mist-100 dark:hover:bg-mist-900/40 text-neutral-500 dark:text-mist-300">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Dynamic Permission Error Alert (Shown automatically on 403 PAT write errors) -->
+      <div id="ghPermissionAlert" class="hidden p-3.5 rounded-2xl bg-rose-500/15 border border-rose-500/40 text-xs text-rose-800 dark:text-rose-200 space-y-1.5">
+        <p class="font-bold flex items-center gap-1.5 text-rose-700 dark:text-rose-300">
+          <i data-lucide="shield-alert" class="w-4 h-4 shrink-0"></i>
+          <span>Tu Token PAT actual no tiene permisos de escritura</span>
+        </p>
+        <p id="ghPermissionAlertText">
+          GitHub bloqueó la escritura en <code class="font-mono">manifest.json</code> (<em>Resource not accessible by personal access token</em>). Edita tu token en GitHub y activa <strong>Repository permissions → Contents: Read and write</strong> en tu repositorio.
+        </p>
+      </div>
+
+      <!-- Helper explanation for Personal Access Token -->
+      <div class="p-3.5 rounded-2xl bg-studio-lightWell dark:bg-studio-darkWell border border-studio-lightBorder dark:border-studio-darkBorder text-xs text-neutral-700 dark:text-mist-200/85 space-y-1.5">
+        <p class="font-bold text-black dark:text-white flex items-center gap-1.5">
+          <i data-lucide="info" class="w-4 h-4 text-mist-600 dark:text-mist-400"></i> ¿Cómo configurar el Token (PAT) sin errores?
+        </p>
+        <ul class="list-disc pl-4 space-y-1 text-[11px] leading-relaxed">
+          <li><strong>Fine-grained PAT (<code class="font-mono">github_pat_...</code>):</strong> Selecciona tu repositorio y en <em>Permissions → Repository permissions</em> marca <strong>Contents: Read and write</strong>.</li>
+          <li><strong>Classic PAT (<code class="font-mono">ghp_...</code>):</strong> Marca la casilla completa <code class="font-mono">repo</code>.</li>
+        </ul>
+        <a href="https://github.com/settings/personal-access-tokens" target="_blank" rel="noopener noreferrer"
+          class="inline-flex items-center gap-1 text-[11px] font-extrabold text-black dark:text-mist-300 hover:underline pt-0.5">
+          <span>Abrir configuración de Tokens en GitHub</span>
+          <i data-lucide="external-link" class="w-3 h-3"></i>
+        </a>
+      </div>
+
+      <form id="githubForm" class="space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold mb-1.5">Usuario / Organización GitHub</label>
+            <input id="ghOwner" type="text" required value="fotovideorostik" placeholder="fotovideorostik"
+              class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-studio-lightWell dark:bg-studio-darkWell border border-studio-lightBorder dark:border-studio-darkBorder focus:ring-2 focus:ring-mist-500 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1.5">Nombre del Repositorio</label>
+            <input id="ghRepo" type="text" required value="loza-barber-studio-reels" placeholder="loza-barber-studio-reels"
+              class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-studio-lightWell dark:bg-studio-darkWell border border-studio-lightBorder dark:border-studio-darkBorder focus:ring-2 focus:ring-mist-500 focus:outline-none" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold mb-1.5">Rama (Branch)</label>
+            <input id="ghBranch" type="text" value="main" required placeholder="main"
+              class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-studio-lightWell dark:bg-studio-darkWell border border-studio-lightBorder dark:border-studio-darkBorder focus:ring-2 focus:ring-mist-500 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1.5">Ruta del Archivo JSON</label>
+            <input id="ghPath" type="text" value="manifest.json" required placeholder="manifest.json"
+              class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-studio-lightWell dark:bg-studio-darkWell border border-studio-lightBorder dark:border-studio-darkBorder focus:ring-2 focus:ring-mist-500 focus:outline-none" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold mb-1.5">Personal Access Token (PAT)</label>
+          <input id="ghToken" type="password" required placeholder="ghp_xxxxxxxxxxxxxxxxxxxx o github_pat_..."
+            class="w-full px-3.5 py-2.5 rounded-xl text-sm font-mono bg-studio-lightWell dark:bg-studio-darkWell border border-studio-lightBorder dark:border-studio-darkBorder focus:ring-2 focus:ring-mist-500 focus:outline-none" />
+          <p class="text-[11px] text-neutral-500 dark:text-mist-300/70 mt-1">La llave se guarda únicamente en el navegador de este equipo (<code class="font-mono">localStorage</code>).</p>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
+          <button type="button" onclick="disconnectGithub()" class="px-3.5 py-2.5 rounded-xl text-xs font-bold text-rose-600 dark:text-rose-400 hover:bg-rose-500/10 transition-all">
+            Borrar Token
+          </button>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="closeModal('githubModal')" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-mist-100 dark:bg-mist-900/40 hover:bg-mist-200/70 dark:hover:bg-mist-900/70 transition-all">
+              Cancelar
+            </button>
+            <button type="submit" class="px-5 py-2.5 rounded-xl text-xs font-extrabold bg-black hover:bg-neutral-800 text-white dark:bg-white dark:hover:bg-mist-100 dark:text-black border border-mist-400/50 mist-cta-shadow transition-all">
+              Conectar y Sincronizar
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 2: WHATSAPP .TXT PARSER & REEL EXTRACTOR                        -->
+  <!-- ===================================================================== -->
+  <div id="uploadModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="bg-studio-lightCard dark:bg-studio-darkCard border border-studio-lightBorder dark:border-studio-darkBorder mist-card-shadow rounded-3xl max-w-xl w-full p-6 space-y-5 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="p-2 rounded-xl bg-black text-white dark:bg-white dark:text-black border border-mist-400/50">
+            <i data-lucide="file-text" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="text-base font-black">Importar Chat de WhatsApp</h3>
+            <p class="text-xs text-neutral-600 dark:text-mist-300/80">Extrae Reels de Instagram y filtra automáticamente a Loza Barber Studio</p>
+          </div>
+        </div>
+        <button onclick="closeModal('uploadModal')" class="p-2 rounded-xl hover:bg-mist-100 dark:hover:bg-mist-900/40 text-neutral-500 dark:text-mist-300">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Dropzone -->
+      <div id="dropZone" class="border-2 border-dashed border-mist-400/70 dark:border-mist-600/60 hover:border-black dark:hover:border-white rounded-2xl p-8 text-center cursor-pointer transition-all bg-studio-lightWell dark:bg-studio-darkWell">
+        <input id="chatFileInput" type="file" accept=".txt,text/plain" class="hidden" />
+        <div class="w-12 h-12 rounded-2xl bg-black text-white dark:bg-white dark:text-black border border-mist-400/50 mist-cta-shadow flex items-center justify-center mx-auto mb-3">
+          <i data-lucide="upload-cloud" class="w-6 h-6"></i>
+        </div>
+        <p class="text-sm font-bold text-black dark:text-white">Haz clic para seleccionar o arrastra tu archivo <code class="text-mist-600 dark:text-mist-300">_chat.txt</code></p>
+        <p class="text-xs text-neutral-600 dark:text-mist-300/75 mt-1">Compatible con exportaciones de WhatsApp en iOS y Android (sin archivos multimedia)</p>
+      </div>
+
+      <!-- Exclusion Rule Info -->
+      <div class="p-3.5 rounded-2xl bg-mist-400/15 border border-mist-500/35 flex items-start gap-3">
+        <i data-lucide="shield-ban" class="w-5 h-5 text-mist-600 dark:text-mist-300 shrink-0 mt-0.5"></i>
+        <div class="text-xs text-neutral-800 dark:text-mist-100">
+          <span class="font-extrabold text-black dark:text-white">Filtro Automático Activo:</span> Todos los enlaces de Reels asociados o pertenecientes a la cuenta <strong>Loza Barber Studio</strong> (<code class="font-mono">@lozabarberstudio</code>) serán ignorados automáticamente durante la extracción.
+        </div>
+      </div>
+
+      <!-- Parse Results Preview (Hidden until file selected) -->
+      <div id="parsePreviewBox" class="hidden space-y-4">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+          <div class="p-3 rounded-2xl bg-studio-lightWell dark:bg-studio-darkWell border border-studio-lightBorder dark:border-studio-darkBorder text-center">
+            <div id="statTotalFound" class="text-lg font-black text-black dark:text-white">0</div>
+            <div class="text-[11px] text-neutral-600 dark:text-mist-300/75">Detectados</div>
+          </div>
+          <div class="p-3 rounded-2xl bg-mist-400/20 border border-mist-500/40 text-center">
+            <div id="statFilteredSid" class="text-lg font-black text-black dark:text-mist-300">0</div>
+            <div class="text-[11px] text-neutral-700 dark:text-mist-200">Loza Barber</div>
+          </div>
+          <div class="p-3 rounded-2xl bg-studio-lightWell dark:bg-studio-darkWell border border-studio-lightBorder dark:border-studio-darkBorder text-center">
+            <div id="statDuplicates" class="text-lg font-black text-black dark:text-white">0</div>
+            <div class="text-[11px] text-neutral-600 dark:text-mist-300/75">Intactos (en BD)</div>
+          </div>
+          <div class="p-3 rounded-2xl bg-black text-white dark:bg-white dark:text-black border border-mist-400/50 text-center">
+            <div id="statNewReels" class="text-lg font-black">0</div>
+            <div class="text-[11px] opacity-80">Nuevos a añadir</div>
+          </div>
+        </div>
+
+        <div class="p-3 rounded-2xl bg-mist-400/15 border border-mist-500/35 text-xs text-black dark:text-mist-100 flex items-center gap-2">
+          <i data-lucide="shield-check" class="w-4 h-4 text-mist-600 dark:text-mist-300 shrink-0"></i>
+          <span>Los Reels existentes en la base de datos no se duplicarán ni perderán sus notas, etiquetas o estado de revisión.</span>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal('uploadModal')" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-mist-100 dark:bg-mist-900/40 hover:bg-mist-200/70 dark:hover:bg-mist-900/70 transition-all">
+            Cancelar
+          </button>
+          <button id="btnConfirmImport" type="button" class="px-5 py-2.5 rounded-xl text-xs font-extrabold bg-black hover:bg-neutral-800 text-white dark:bg-white dark:hover:bg-mist-100 dark:text-black border border-mist-400/50 mist-cta-shadow transition-all flex items-center gap-2">
+            <i data-lucide="save" class="w-4 h-4"></i>
+            <span>Guardar en manifest.json</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 3: TAG MANAGER (CREATE & MANAGE GLOBAL TAGS)                    -->
+  <!-- ===================================================================== -->
+  <div id="tagManagerModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="bg-studio-lightCard dark:bg-studio-darkCard border border-studio-lightBorder dark:border-studio-darkBorder mist-card-shadow rounded-3xl max-w-md w-full p-6 space-y-5">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="p-2 rounded-xl bg-black text-white dark:bg-white dark:text-black border border-mist-400/50">
+            <i data-lucide="tags" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="text-base font-black">Etiquetas del Estudio</h3>
+            <p class="text-xs text-neutral-600 dark:text-mist-300/80">Se guardan en <code class="font-mono">manifest.json</code> para todo el equipo</p>
+          </div>
+        </div>
+        <button onclick="closeModal('tagManagerModal')" class="p-2 rounded-xl hover:bg-mist-100 dark:hover:bg-mist-900/40 text-neutral-500 dark:text-mist-300">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Create New Tag Form -->
+      <form id="newTagForm" class="space-y-3 p-3.5 rounded-2xl bg-studio-lightWell dark:bg-studio-darkWell border border-studio-lightBorder dark:border-studio-darkBorder">
+        <div class="flex items-center justify-between gap-2">
+          <label for="newTagName" class="block text-xs font-bold">Añadir nueva etiqueta</label>
+          <span id="tagAssignTargetHint" class="hidden text-[11px] font-bold text-mist-600 dark:text-mist-300"></span>
+        </div>
+        <div class="flex gap-2">
+          <input id="newTagName" type="text" required placeholder="Ej. Fade / Degradado, Tendencia..."
+            class="flex-1 px-3 py-2 rounded-xl text-sm bg-white dark:bg-studio-darkCard border border-studio-lightBorder dark:border-studio-darkBorder focus:ring-2 focus:ring-mist-500 focus:outline-none" />
+          <select id="newTagColor" class="studio-select px-3 py-2 rounded-xl text-xs font-bold bg-white dark:bg-studio-darkCard border border-studio-lightBorder dark:border-studio-darkBorder focus:ring-2 focus:ring-mist-500 focus:outline-none cursor-pointer">
+            <option value="emerald">Bruma Acero</option>
+            <option value="amber">Contraste Negro/Blanco</option>
+            <option value="indigo">Pizarra Fría</option>
+            <option value="sky">Hielo Studio</option>
+            <option value="purple">Grafito</option>
+            <option value="rose">Carmesí</option>
+          </select>
+        </div>
+        <button type="submit" class="w-full py-2.5 rounded-xl text-xs font-extrabold bg-black hover:bg-neutral-800 text-white dark:bg-white dark:hover:bg-mist-100 dark:text-black border border-mist-400/50 mist-cta-shadow transition-all">
+          + Crear y Guardar Etiqueta
+        </button>
+      </form>
+
+      <!-- Existing Tags List -->
+      <div class="space-y-2 max-h-60 overflow-y-auto" id="tagManagerList">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 4: ROLE & EDITOR PASSWORD AUTHENTICATION                        -->
+  <!-- ===================================================================== -->
+  <div id="roleModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="bg-studio-lightCard dark:bg-studio-darkCard border border-studio-lightBorder dark:border-studio-darkBorder mist-card-shadow rounded-3xl max-w-md w-full p-6 space-y-5 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="p-2 rounded-xl bg-black text-white dark:bg-white dark:text-black border border-mist-400/50">
+            <i data-lucide="user-check" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="text-base font-black">Control de Acceso y Roles</h3>
+            <p class="text-xs text-neutral-600 dark:text-mist-300/80">Selecciona tu perfil de trabajo en Loza Barber Studio</p>
+          </div>
+        </div>
+        <button onclick="closeModal('roleModal')" class="p-2 rounded-xl hover:bg-mist-100 dark:hover:bg-mist-900/40 text-neutral-500 dark:text-mist-300">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Role Comparison Summary -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+        <div id="cardRoleGuest" class="p-3 rounded-2xl border transition-all bg-studio-lightWell dark:bg-studio-darkWell border-studio-lightBorder dark:border-studio-darkBorder">
+          <div class="font-extrabold text-black dark:text-white flex items-center gap-1.5 mb-1">
+            <i data-lucide="user" class="w-3.5 h-3.5 text-mist-600 dark:text-mist-400"></i> Invitado
+          </div>
+          <p class="text-neutral-600 dark:text-mist-300/80 leading-relaxed">
+            Consulta, filtra y añade notas propias sin alterar las etiquetas ni las notas del Editor.
+          </p>
+        </div>
+        <div id="cardRoleEditor" class="p-3 rounded-2xl border transition-all bg-studio-lightWell dark:bg-studio-darkWell border-studio-lightBorder dark:border-studio-darkBorder">
+          <div class="font-extrabold text-black dark:text-white flex items-center gap-1.5 mb-1">
+            <i data-lucide="clapperboard" class="w-3.5 h-3.5 text-black dark:text-white"></i> Editor de vídeos
+          </div>
+          <p class="text-neutral-600 dark:text-mist-300/80 leading-relaxed">
+            Acceso completo con contraseña para importar chats de WhatsApp, escribir notas de edición, gestionar etiquetas y archivar Reels.
+          </p>
+        </div>
+      </div>
+
+      <!-- Login Form (Shown when currently Guest) -->
+      <form id="editorLoginForm" class="space-y-3">
+        <div>
+          <label for="editorPasswordInput" class="block text-xs font-bold mb-1.5">Contraseña de Editor de Vídeos</label>
+          <input id="editorPasswordInput" type="password" required placeholder="Introduce la contraseña de editor..."
+            class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-studio-lightWell dark:bg-studio-darkWell border border-studio-lightBorder dark:border-studio-darkBorder focus:ring-2 focus:ring-mist-500 focus:outline-none" />
+          <p id="editorLoginError" class="hidden text-xs text-rose-600 dark:text-rose-400 font-bold mt-1.5">Contraseña incorrecta. Inténtalo de nuevo.</p>
+        </div>
+        <div class="flex justify-end gap-2 pt-1">
+          <button type="button" onclick="closeModal('roleModal')" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-mist-100 dark:bg-mist-900/40 hover:bg-mist-200/70 dark:hover:bg-mist-900/70 transition-all">
+            Continuar como Invitado
+          </button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl text-xs font-extrabold bg-black hover:bg-neutral-800 text-white dark:bg-white dark:hover:bg-mist-100 dark:text-black border border-mist-400/50 mist-cta-shadow transition-all flex items-center gap-1.5">
+            <i data-lucide="unlock" class="w-3.5 h-3.5"></i>
+            <span>Entrar como Editor</span>
+          </button>
+        </div>
+      </form>
+
+      <!-- Active Editor Panel (Shown when already logged in as Editor) -->
+      <div id="editorActivePanel" class="hidden space-y-4">
+        <div class="p-3.5 rounded-2xl bg-mist-400/20 border border-mist-500/45 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 text-xs font-extrabold text-black dark:text-white">
+            <i data-lucide="shield-check" class="w-4 h-4 text-mist-600 dark:text-mist-300"></i>
+            <span>Sesión activa como Editor de Vídeos</span>
+          </div>
+          <button type="button" onclick="switchToGuestMode()" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-studio-darkCard border border-studio-lightBorder dark:border-studio-darkBorder hover:border-black dark:hover:border-white text-black dark:text-white transition-all">
+            Cambiar a Invitado
+          </button>
+        </div>
+
+        <!-- Optional: Change Encrypted Password in manifest.json -->
+        <form id="changePasswordForm" class="space-y-2.5 p-3.5 rounded-2xl bg-studio-lightWell dark:bg-studio-darkWell border border-studio-lightBorder dark:border-studio-darkBorder">
+          <label class="block text-xs font-bold">Actualizar contraseña cifrada en <code class="font-mono">manifest.json</code></label>
+          <div class="flex gap-2">
+            <input id="newEditorPasswordInput" type="password" required minlength="4" placeholder="Nueva contraseña..."
+              class="flex-1 px-3 py-2 rounded-xl text-xs bg-white dark:bg-studio-darkCard border border-studio-lightBorder dark:border-studio-darkBorder focus:ring-2 focus:ring-mist-500 focus:outline-none" />
+            <button type="submit" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-black text-white dark:bg-white dark:text-black border border-mist-400/50 transition-all">
+              Guardar
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 5: CUSTOM CONFIRMATION DIALOG (NO NATIVE confirm())             -->
+  <!-- ===================================================================== -->
+  <div id="confirmModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="bg-studio-lightCard dark:bg-studio-darkCard border border-studio-lightBorder dark:border-studio-darkBorder mist-card-shadow rounded-3xl max-w-sm w-full p-6 space-y-4">
+      <div class="flex items-center gap-3">
+        <div class="p-2.5 rounded-xl bg-rose-500/15 text-rose-600 dark:text-rose-400 border border-rose-500/30">
+          <i data-lucide="alert-triangle" class="w-5 h-5"></i>
+        </div>
+        <h3 id="confirmTitle" class="text-base font-black">¿Confirmar acción?</h3>
+      </div>
+      <p id="confirmMessage" class="text-xs text-neutral-700 dark:text-mist-200/85 leading-relaxed"></p>
+      <div class="flex justify-end gap-2 pt-2">
+        <button id="btnConfirmCancel" type="button" class="px-4 py-2 rounded-xl text-xs font-bold bg-mist-100 dark:bg-mist-900/40 hover:bg-mist-200/70 dark:hover:bg-mist-900/70 transition-all">
+          Cancelar
+        </button>
+        <button id="btnConfirmOk" type="button" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-rose-600 hover:bg-rose-500 text-white transition-all">
+          Eliminar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION CONTAINER -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION LOGIC (VANILLA JS + GITHUB API + WHATSAPP PARSER)         -->
+  <!-- ===================================================================== -->
+  <script>
+    /**
+     * DEFAULT MANIFEST DATA STRUCTURE
+     * Pre-loaded with the two required default tags: "Factible" & "Necesita ser desarrollado"
+     */
+    const DEFAULT_TAGS = [
+      { id: 'factible', label: 'Factible', color: 'emerald' },
+      { id: 'necesita-desarrollo', label: 'Necesita ser desarrollado', color: 'amber' }
+    ];
+
+    const STORAGE_KEYS = {
+      GH_CONFIG: 'lozabarber_gh_config_v1',
+      MANIFEST_CACHE: 'lozabarber_manifest_cache_v1',
+      THEME: 'lozabarber_theme_v1',
+      EDITOR_ROLE: 'lozabarber_role_session_v1',
+      METRICS_COOLDOWN: 'lozabarber_metrics_cooldown_v1'
+    };
+
+    const DEFAULT_EDITOR_PASSWORD_PLAIN = '0ZERO';
+
+    // Default GitHub Repository Target for Loza Barber Studio
+    const PERMANENT_REPO = {
+      owner: 'fotovideorostik',
+      repo: 'loza-barber-studio-reels',
+      branch: 'main',
+      path: 'manifest.json'
+    };
+
+    // Global Reactive Application State
+    const state = {
+      config: {
+        owner: PERMANENT_REPO.owner,
+        repo: PERMANENT_REPO.repo,
+        branch: PERMANENT_REPO.branch,
+        path: PERMANENT_REPO.path,
+        token: ''
+      },
+      role: 'guest', // 'guest' (Invitado) | 'editor' (Editor de vídeos)
+      defaultPasswordHash: '',
+      githubSha: null,
+      isSyncing: false,
+      manifest: {
+        version: '1.0',
+        studio: 'Loza Barber Studio',
+        lastUpdated: new Date().toISOString(),
+        security: {
+          editorPasswordHash: ''
+        },
+        tags: [...DEFAULT_TAGS],
+        reels: []
+      },
+      activeTab: 'reviews', // 'reviews' | 'commented' | 'all' | 'deleted'
+      filters: {
+        sortBy: 'newest',
+        selectedTags: [],
+        searchQuery: ''
+      },
+      paginationLimit: 10,
+      pendingImportReels: [],
+      pendingTagAssignShortcode: null
+    };
+
+    // High-contrast monochrome + saturated #a9bcc0 mist tag styles
+    const TAG_COLOR_STYLES = {
+      emerald: 'bg-mist-400/25 text-black dark:text-mist-200 border-mist-500/55',
+      amber: 'bg-black text-white dark:bg-white dark:text-black border-mist-400/60',
+      indigo: 'bg-mist-600/20 text-black dark:text-mist-300 border-mist-600/50',
+      sky: 'bg-mist-200/70 text-black dark:bg-mist-900/55 dark:text-mist-100 border-mist-400/50',
+      purple: 'bg-neutral-800/15 text-black dark:bg-neutral-800 dark:text-white border-neutral-500/45',
+      rose: 'bg-rose-500/15 text-rose-800 dark:text-rose-200 border-rose-500/40'
+    };
+
+    // =========================================================================
+    // UTILITY HELPERS (UTF-8 SAFE BASE64, SHA-256 HASHING, ESCAPING & TOASTS)
+    // =========================================================================
+
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function utf8ToBase64(str) {
+      const bytes = new TextEncoder().encode(str);
+      let binString = '';
+      for (let i = 0; i < bytes.byteLength; i++) {
+        binString += String.fromCharCode(bytes[i]);
+      }
+      return btoa(binString);
+    }
+
+    function base64ToUtf8(b64) {
+      const cleanB64 = b64.replace(/\s/g, '');
+      const binString = atob(cleanB64);
+      const bytes = new Uint8Array(binString.length);
+      for (let i = 0; i < binString.length; i++) {
+        bytes[i] = binString.charCodeAt(i);
+      }
+      return new TextDecoder().decode(bytes);
+    }
+
+    /**
+     * Computes SHA-256 hex digest using Web Crypto API (with deterministic fallback)
+     */
+    async function sha256Hex(plainText) {
+      const value = String(plainText || '');
+      try {
+        if (window.crypto && window.crypto.subtle) {
+          const data = new TextEncoder().encode(value);
+          const hashBuffer = await window.crypto.subtle.digest('SHA-256', data);
+          const hashArray = Array.from(new Uint8Array(hashBuffer));
+          return hashArray.map((b) => b.toString(16).padStart(2, '0')).join('');
+        }
+      } catch (e) {
+        console.warn('Web Crypto subtle fallback:', e);
+      }
+      let h1 = 0xdeadbeef;
+      let h2 = 0x41c6ce57;
+      for (let i = 0; i < value.length; i++) {
+        const ch = value.charCodeAt(i);
+        h1 = Math.imul(h1 ^ ch, 2654435761);
+        h2 = Math.imul(h2 ^ ch, 1597334677);
+      }
+      h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+      h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+      return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(16).padStart(16, '0');
+    }
+
+    function isEditorMode() {
+      return state.role === 'editor';
+    }
+
+    function syncHeaderCompactMode() {
+      const headerInner = document.getElementById('headerInner');
+      const headerActions = document.getElementById('headerActions');
+      const headerBrand = document.getElementById('headerBrand');
+      if (!headerInner || !headerActions || !headerBrand) return;
+
+      const labels = headerActions.querySelectorAll('.btn-label');
+      labels.forEach((el) => el.classList.remove('!hidden'));
+
+      const availableWidth = headerInner.clientWidth - 40;
+      const neededWidth = headerBrand.scrollWidth + headerActions.scrollWidth + 24;
+
+      if (window.innerWidth < 460 || neededWidth > availableWidth) {
+        labels.forEach((el) => el.classList.add('!hidden'));
+      }
+    }
+
+    function updateRoleUI() {
+      const editorActive = isEditorMode();
+      const roleIcon = document.getElementById('roleIcon');
+      const roleBadgeText = document.getElementById('roleBadgeText');
+      const btnRoleSwitch = document.getElementById('btnRoleSwitch');
+      const btnOpenUploadModal = document.getElementById('btnOpenUploadModal');
+      const btnEmptyUpload = document.getElementById('btnEmptyUpload');
+      const btnEmptyUnlockEditor = document.getElementById('btnEmptyUnlockEditor');
+      const loginForm = document.getElementById('editorLoginForm');
+      const activePanel = document.getElementById('editorActivePanel');
+      const cardGuest = document.getElementById('cardRoleGuest');
+      const cardEditor = document.getElementById('cardRoleEditor');
+
+      if (roleBadgeText) {
+        roleBadgeText.textContent = editorActive ? 'Editor' : 'Invitado';
+      }
+
+      if (roleIcon) {
+        roleIcon.setAttribute('data-lucide', editorActive ? 'clapperboard' : 'lock');
+      }
+
+      if (btnRoleSwitch) {
+        if (editorActive) {
+          btnRoleSwitch.className = 'flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl text-xs font-extrabold border whitespace-nowrap shrink-0 transition-all bg-black text-white dark:bg-white dark:text-black border-mist-400/60 mist-cta-shadow';
+        } else {
+          btnRoleSwitch.className = 'flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl text-xs font-bold border whitespace-nowrap shrink-0 transition-all bg-mist-400/20 hover:bg-mist-400/30 text-black dark:text-white border-mist-500/45';
+        }
+      }
+
+      // Chat import controls: ONLY visible in Video Editor mode
+      if (btnOpenUploadModal) {
+        if (editorActive) {
+          btnOpenUploadModal.classList.remove('hidden');
+          btnOpenUploadModal.classList.add('flex');
+        } else {
+          btnOpenUploadModal.classList.add('hidden');
+          btnOpenUploadModal.classList.remove('flex');
+        }
+      }
+
+      if (btnEmptyUpload) {
+        btnEmptyUpload.classList.toggle('hidden', !editorActive);
+      }
+
+      if (btnEmptyUnlockEditor) {
+        btnEmptyUnlockEditor.classList.toggle('hidden', editorActive);
+      }
+
+      if (loginForm && activePanel) {
+        loginForm.classList.toggle('hidden', editorActive);
+        activePanel.classList.toggle('hidden', !editorActive);
+      }
+
+      if (cardGuest && cardEditor) {
+        if (editorActive) {
+          cardGuest.classList.remove('ring-2', 'ring-mist-500');
+          cardEditor.classList.add('ring-2', 'ring-black', 'dark:ring-white');
+        } else {
+          cardEditor.classList.remove('ring-2', 'ring-black', 'dark:ring-white');
+          cardGuest.classList.add('ring-2', 'ring-mist-500');
+        }
+      }
+
+      syncHeaderCompactMode();
+      lucide.createIcons();
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      const colors = {
+        success: 'bg-black text-white dark:bg-white dark:text-black border border-mist-400/60 mist-cta-shadow',
+        error: 'bg-rose-600 text-white shadow-rose-950/30',
+        warning: 'bg-mist-400 text-black border border-black/20 mist-cta-shadow',
+        info: 'bg-neutral-900 dark:bg-studio-darkCard text-white border border-mist-400/45 mist-card-shadow'
+      };
+      const icons = {
+        success: 'check-circle-2',
+        error: 'alert-circle',
+        warning: 'alert-triangle',
+        info: 'info'
+      };
+
+      toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-2xl shadow-xl text-xs font-bold transform transition-all duration-300 translate-y-2 opacity-0 ${colors[type] || colors.info}`;
+      toast.innerHTML = `
+        <i data-lucide="${icons[type] || 'info'}" class="w-4 h-4 shrink-0"></i>
+        <span class="flex-1 leading-snug">${escapeHtml(message)}</span>
+      `;
+      container.appendChild(toast);
+      lucide.createIcons({ nodes: [toast] });
+
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      });
+
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+      }, 4200);
+    }
+
+    function showConfirmDialog(title, message, confirmLabel = 'Confirmar') {
+      return new Promise((resolve) => {
+        const modal = document.getElementById('confirmModal');
+        document.getElementById('confirmTitle').textContent = title;
+        document.getElementById('confirmMessage').textContent = message;
+        const okBtn = document.getElementById('btnConfirmOk');
+        const cancelBtn = document.getElementById('btnConfirmCancel');
+        okBtn.textContent = confirmLabel;
+
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+
+        const cleanup = (result) => {
+          modal.classList.add('hidden');
+          modal.classList.remove('flex');
+          okBtn.removeEventListener('click', onOk);
+          cancelBtn.removeEventListener('click', onCancel);
+          resolve(result);
+        };
+
+        const onOk = () => cleanup(true);
+        const onCancel = () => cleanup(false);
+
+        okBtn.addEventListener('click', onOk);
+        cancelBtn.addEventListener('click', onCancel);
+      });
+    }
+
+    function openModal(id) {
+      const el = document.getElementById(id);
+      if (el) {
+        el.classList.remove('hidden');
+        el.classList.add('flex');
+        lucide.createIcons({ nodes: [el] });
+      }
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (el) {
+        el.classList.add('hidden');
+        el.classList.remove('flex');
+      }
+    }
+
+    function setGithubPermissionAlert(visible, detailMessage = '') {
+      const alertBox = document.getElementById('ghPermissionAlert');
+      const alertText = document.getElementById('ghPermissionAlertText');
+      if (!alertBox) return;
+      if (visible) {
+        if (detailMessage && alertText) {
+          alertText.innerHTML = detailMessage;
+        }
+        alertBox.classList.remove('hidden');
+        lucide.createIcons({ nodes: [alertBox] });
+      } else {
+        alertBox.classList.add('hidden');
+      }
+    }
+
+    function formatGithubApiError(rawMessage, actionContext = 'GitHub') {
+      const msg = String(rawMessage || '');
+      if (msg.includes('Resource not accessible by personal access token')) {
+        setGithubPermissionAlert(true);
+        return `Error de permisos en ${actionContext}: Tu PAT necesita "Contents: Read and write" en tu repositorio.`;
+      }
+      if (msg.includes('Bad credentials')) {
+        return `Token PAT inválido o caducado en ${actionContext}. Revisa tu llave en la configuración de GitHub.`;
+      }
+      return `Error en ${actionContext}: ${msg}`;
+    }
+
+    // =========================================================================
+    // GITHUB API PERSISTENCE LAYER (READ & WRITE manifest.json)
+    // =========================================================================
+
+    function isGithubConfigured() {
+      const { owner, repo, path, token } = state.config;
+      return Boolean(owner && repo && path && token);
+    }
+
+    function getGithubApiUrl() {
+      const { owner, repo, path } = state.config;
+      const cleanPath = path.replace(/^\/+/, '');
+      return `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${cleanPath}`;
+    }
+
+    async function ensureDefaultSecurityHash() {
+      if (!state.defaultPasswordHash) {
+        state.defaultPasswordHash = await sha256Hex(DEFAULT_EDITOR_PASSWORD_PLAIN);
+      }
+      if (!state.manifest.security || !state.manifest.security.editorPasswordHash) {
+        state.manifest.security = {
+          editorPasswordHash: state.defaultPasswordHash
+        };
+      }
+    }
+
+    async function fetchPublicManifestFallback() {
+      try {
+        const res = await fetch(`./manifest.json?t=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) return false;
+        const rawText = await res.text();
+        if (!rawText || !rawText.trim()) return false;
+        const parsed = JSON.parse(rawText);
+        state.manifest = {
+          version: parsed.version || '1.0',
+          studio: parsed.studio || 'Loza Barber Studio',
+          lastUpdated: parsed.lastUpdated || new Date().toISOString(),
+          security: {
+            editorPasswordHash: (parsed.security && parsed.security.editorPasswordHash) || state.defaultPasswordHash
+          },
+          tags: Array.isArray(parsed.tags) && parsed.tags.length > 0 ? parsed.tags : [...DEFAULT_TAGS],
+          reels: Array.isArray(parsed.reels) ? parsed.reels : []
+        };
+        saveToLocalCache();
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    async function fetchManifestFromGitHub(silent = false) {
+      await ensureDefaultSecurityHash();
+
+      if (!isGithubConfigured()) {
+        loadFromLocalCache();
+        await fetchPublicManifestFallback();
+        updateGithubStatusUI();
+        renderAll();
+        return true;
+      }
+
+      state.isSyncing = true;
+      const syncIcon = document.getElementById('syncIcon');
+      if (syncIcon) syncIcon.classList.add('animate-spin');
+
+      try {
+        const url = `${getGithubApiUrl()}?ref=${encodeURIComponent(state.config.branch || 'main')}&t=${Date.now()}`;
+        const response = await fetch(url, {
+          headers: {
+            'Authorization': `Bearer ${state.config.token}`,
+            'Accept': 'application/vnd.github+json',
+            'X-GitHub-Api-Version': '2022-11-28'
+          }
+        });
+
+        if (response.status === 404) {
+          state.githubSha = null;
+          const created = await pushManifestToGitHub('Inicializar manifest.json en Loza Barber Studio', true);
+          if (created && !silent) {
+            showToast('Archivo manifest.json creado en tu repositorio GitHub.', 'success');
+          }
+          renderAll();
+          return created;
+        }
+
+        if (!response.ok) {
+          const errData = await response.json().catch(() => ({}));
+          throw new Error(errData.message || `Error HTTP ${response.status}`);
+        }
+
+        const data = await response.json();
+        state.githubSha = data.sha;
+        setGithubPermissionAlert(false);
+
+        const decodedStr = data.content ? base64ToUtf8(data.content).trim() : '';
+
+        if (!decodedStr) {
+          state.manifest = {
+            version: '1.0',
+            studio: 'Loza Barber Studio',
+            lastUpdated: new Date().toISOString(),
+            security: {
+              editorPasswordHash: state.defaultPasswordHash
+            },
+            tags: [...DEFAULT_TAGS],
+            reels: []
+          };
+          const initialized = await pushManifestToGitHub('Inicializar estructura de manifest.json', true);
+          if (initialized && !silent) {
+            showToast('manifest.json estaba vacío y se ha inicializado correctamente.', 'success');
+          }
+          renderAll();
+          return initialized;
+        }
+
+        const parsed = JSON.parse(decodedStr);
+        let needsSecurityBackfill = false;
+        if (!parsed.security || !parsed.security.editorPasswordHash) {
+          needsSecurityBackfill = true;
+        }
+
+        state.manifest = {
+          version: parsed.version || '1.0',
+          studio: parsed.studio || 'Loza Barber Studio',
+          lastUpdated: parsed.lastUpdated || new Date().toISOString(),
+          security: {
+            editorPasswordHash: (parsed.security && parsed.security.editorPasswordHash) || state.defaultPasswordHash
+          },
+          tags: Array.isArray(parsed.tags) && parsed.tags.length > 0 ? parsed.tags : [...DEFAULT_TAGS],
+          reels: Array.isArray(parsed.reels) ? parsed.reels : []
+        };
+
+        saveToLocalCache();
+        if (needsSecurityBackfill && isEditorMode()) {
+          await pushManifestToGitHub('Inicializar configuración de seguridad en manifest.json', true);
+        }
+        if (!silent) showToast('Datos sincronizados con GitHub (manifest.json)', 'success');
+        renderAll();
+        return true;
+      } catch (error) {
+        console.error('Error leyendo manifest.json:', error);
+        showToast(formatGithubApiError(error.message, 'GitHub'), 'error');
+        loadFromLocalCache();
+        renderAll();
+        return false;
+      } finally {
+        state.isSyncing = false;
+        if (syncIcon) syncIcon.classList.remove('animate-spin');
+        updateGithubStatusUI();
+      }
+    }
+
+    async function pushManifestToGitHub(commitMessage = 'Actualizar manifest.json desde Loza Barber Studio', silent = false) {
+      await ensureDefaultSecurityHash();
+      state.manifest.lastUpdated = new Date().toISOString();
+      saveToLocalCache();
+
+      if (!isGithubConfigured()) {
+        if (!silent) {
+          showToast('Guardado localmente (conecta GitHub para persistir en la nube).', 'warning');
+        }
+        return false;
+      }
+
+      state.isSyncing = true;
+      const syncIcon = document.getElementById('syncIcon');
+      if (syncIcon) syncIcon.classList.add('animate-spin');
+
+      try {
+        const jsonString = JSON.stringify(state.manifest, null, 2);
+        const encodedContent = utf8ToBase64(jsonString);
+
+        const payload = {
+          message: commitMessage,
+          content: encodedContent,
+          branch: state.config.branch || 'main'
+        };
+
+        if (state.githubSha) {
+          payload.sha = state.githubSha;
+        }
+
+        const response = await fetch(getGithubApiUrl(), {
+          method: 'PUT',
+          headers: {
+            'Authorization': `Bearer ${state.config.token}`,
+            'Accept': 'application/vnd.github+json',
+            'Content-Type': 'application/json',
+            'X-GitHub-Api-Version': '2022-11-28'
+          },
+          body: JSON.stringify(payload)
+        });
+
+        if (response.status === 409) {
+          showToast('Conflicto de versión detectado, reintentando sincronización...', 'warning');
+          await fetchManifestFromGitHub(true);
+          return await pushManifestToGitHub(commitMessage, silent);
+        }
+
+        if (!response.ok) {
+          const errData = await response.json().catch(() => ({}));
+          throw new Error(errData.message || `Error HTTP ${response.status}`);
+        }
+
+        const result = await response.json();
+        if (result.content && result.content.sha) {
+          state.githubSha = result.content.sha;
+        }
+        setGithubPermissionAlert(false);
+        return true;
+      } catch (error) {
+        console.error('Error guardando manifest.json en GitHub:', error);
+        showToast(formatGithubApiError(error.message, 'guardar en GitHub'), 'error');
+        return false;
+      } finally {
+        state.isSyncing = false;
+        if (syncIcon) syncIcon.classList.remove('animate-spin');
+        updateGithubStatusUI();
+      }
+    }
+
+    function saveToLocalCache() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.MANIFEST_CACHE, JSON.stringify(state.manifest));
+      } catch (e) {
+        console.warn('LocalStorage quota warning:', e);
+      }
+    }
+
+    function loadFromLocalCache() {
+      try {
+        const cached = localStorage.getItem(STORAGE_KEYS.MANIFEST_CACHE);
+        if (cached) {
+          const parsed = JSON.parse(cached);
+          state.manifest = {
+            version: parsed.version || '1.0',
+            studio: parsed.studio || 'Loza Barber Studio',
+            lastUpdated: parsed.lastUpdated || new Date().toISOString(),
+            security: {
+              editorPasswordHash: (parsed.security && parsed.security.editorPasswordHash) || state.defaultPasswordHash
+            },
+            tags: Array.isArray(parsed.tags) && parsed.tags.length > 0 ? parsed.tags : [...DEFAULT_TAGS],
+            reels: Array.isArray(parsed.reels) ? parsed.reels : []
+          };
+        }
+      } catch (e) {
+        console.warn('Error cargando caché local:', e);
+      }
+    }
+
+    function updateGithubStatusUI() {
+      const dot = document.getElementById('ghStatusDot');
+      const text = document.getElementById('ghStatusText');
+      const banner = document.getElementById('setupBanner');
+
+      if (isGithubConfigured()) {
+        if (pendingSyncCommits.length > 0 || isQueueFlushing) {
+          dot.className = 'w-2 h-2 rounded-full bg-mist-400 animate-ping shrink-0';
+          text.textContent = 'Guardando...';
+        } else {
+          dot.className = 'w-2 h-2 rounded-full bg-black dark:bg-white ring-2 ring-mist-400 shrink-0';
+          text.textContent = 'Conectado';
+        }
+        banner.classList.add('hidden');
+      } else {
+        dot.className = 'w-2 h-2 rounded-full bg-mist-500 animate-pulse shrink-0';
+        text.textContent = 'GitHub';
+        banner.classList.remove('hidden');
+      }
+      syncHeaderCompactMode();
+    }
+
+    // Background coalescing commit queue so rapid notes/tags never block UI or reload iframes
+    let pendingSyncCommits = [];
+    let syncQueueTimer = null;
+    let isQueueFlushing = false;
+
+    function queueGithubSync(commitMessage = 'Actualizar manifest.json') {
+      state.manifest.lastUpdated = new Date().toISOString();
+      saveToLocalCache();
+      if (!isGithubConfigured()) {
+        return;
+      }
+      pendingSyncCommits.push(commitMessage);
+      updateGithubStatusUI();
+      if (syncQueueTimer) clearTimeout(syncQueueTimer);
+      syncQueueTimer = setTimeout(() => {
+        flushGithubSyncQueue();
+      }, 900);
+    }
+
+    async function flushGithubSyncQueue() {
+      if (isQueueFlushing || pendingSyncCommits.length === 0 || !isGithubConfigured()) return;
+      isQueueFlushing = true;
+      updateGithubStatusUI();
+
+      const batchMessages = [...pendingSyncCommits];
+      pendingSyncCommits = [];
+      const summaryMessage =
+        batchMessages.length === 1
+          ? batchMessages[0]
+          : `Actualizar ${batchMessages.length} cambios en Reels`;
+
+      try {
+        await pushManifestToGitHub(summaryMessage, true);
+      } finally {
+        isQueueFlushing = false;
+        updateGithubStatusUI();
+        if (pendingSyncCommits.length > 0) {
+          flushGithubSyncQueue();
+        }
+      }
+    }
+
+    // =========================================================================
+    // SILENT AUTOMATIC METRICS EXTRACTION (LIKES & VIEWS - ZERO USER PROMPTS)
+    // =========================================================================
+
+    function parseHumanMetricValue(rawNumStr, suffixStr = '') {
+      if (!rawNumStr) return null;
+      let cleaned = String(rawNumStr).trim().replace(/\s+/g, '');
+      const suffix = String(suffixStr || '').toLowerCase();
+
+      if (suffix) {
+        cleaned = cleaned.replace(',', '.');
+        const num = parseFloat(cleaned);
+        if (isNaN(num)) return null;
+        if (suffix.startsWith('k') || suffix === 'mil') return Math.round(num * 1000);
+        if (suffix.startsWith('m')) return Math.round(num * 1000000);
+        return Math.round(num);
+      }
+
+      if (/^\d{1,3}([.,]\d{3})+$/.test(cleaned)) {
+        cleaned = cleaned.replace(/[.,]/g, '');
+      } else {
+        cleaned = cleaned.replace(/[^\d]/g, '');
+      }
+      const parsed = parseInt(cleaned, 10);
+      return isNaN(parsed) ? null : parsed;
+    }
+
+    function formatCompactMetric(value) {
+      if (typeof value !== 'number' || isNaN(value)) return '—';
+      if (value >= 1000000) {
+        return `${(value / 1000000).toFixed(1).replace(/\.0$/, '')} M`;
+      }
+      if (value >= 10000) {
+        return `${(value / 1000).toFixed(1).replace(/\.0$/, '')} mil`;
+      }
+      return value.toLocaleString('es-ES');
+    }
+
+    function extractMetricsFromText(text) {
+      if (!text) return { likes: null, views: null };
+      const normalized = String(text).replace(/\u00a0/g, ' ');
+
+      let likes = null;
+      let views = null;
+
+      const likesRegex = /(\d[\d.,\s]*\d|\d+)\s*(k|m|mil|millones)?\s*(?:me\s*gusta|likes?)\b/i;
+      const likesMatch = normalized.match(likesRegex);
+      if (likesMatch) {
+        likes = parseHumanMetricValue(likesMatch[1], likesMatch[2] || '');
+      }
+
+      const viewsRegex = /(\d[\d.,\s]*\d|\d+)\s*(k|m|mil|millones)?\s*(?:reproducciones|visualizaciones|visitas|views?|plays?)\b/i;
+      const viewsMatch = normalized.match(viewsRegex);
+      if (viewsMatch) {
+        views = parseHumanMetricValue(viewsMatch[1], viewsMatch[2] || '');
+      }
+
+      return { likes, views };
+    }
+
+    function isMetricsProviderCoolingDown() {
+      try {
+        const until = Number(localStorage.getItem(STORAGE_KEYS.METRICS_COOLDOWN) || '0');
+        return Date.now() < until;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function setMetricsProviderCooldown(minutes = 15) {
+      try {
+        localStorage.setItem(STORAGE_KEYS.METRICS_COOLDOWN, String(Date.now() + minutes * 60 * 1000));
+      } catch (e) {
+        // Ignore storage errors
+      }
+    }
+
+    const attemptedMetricsShortcodes = new Set();
+    let isBatchMetricsRunning = false;
+
+    async function fetchReelMetricsSilently(shortcode) {
+      if (isMetricsProviderCoolingDown()) return { likes: null, views: null, blocked: true };
+
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 7000);
+
+      try {
+        const targetUrl = `https://r.jina.ai/http://www.instagram.com/reel/${encodeURIComponent(shortcode)}/`;
+        const response = await fetch(targetUrl, {
+          signal: controller.signal,
+          headers: { 'Accept': 'text/plain' }
+        });
+
+        if (!response.ok) {
+          setMetricsProviderCooldown(20);
+          return { likes: null, views: null, blocked: true };
+        }
+
+        const text = await response.text();
+        return { ...extractMetricsFromText(text), blocked: false };
+      } catch (e) {
+        setMetricsProviderCooldown(15);
+        return { likes: null, views: null, blocked: true };
+      } finally {
+        clearTimeout(timeoutId);
+      }
+    }
+
+    async function scheduleBatchMetricsDetection(visibleReels) {
+      if (isBatchMetricsRunning || isMetricsProviderCoolingDown()) return;
+
+      const candidates = visibleReels.filter(
+        (r) =>
+          !attemptedMetricsShortcodes.has(r.shortcode) &&
+          (typeof r.likes !== 'number' || typeof r.views !== 'number')
+      );
+
+      if (candidates.length === 0) return;
+      isBatchMetricsRunning = true;
+      let anyUpdated = false;
+
+      try {
+        for (const reel of candidates.slice(0, 4)) {
+          if (isMetricsProviderCoolingDown()) break;
+          attemptedMetricsShortcodes.add(reel.shortcode);
+
+          const result = await fetchReelMetricsSilently(reel.shortcode);
+          if (result.blocked) break;
+
+          let changed = false;
+          if (typeof result.likes === 'number' && typeof reel.likes !== 'number') {
+            reel.likes = result.likes;
+            changed = true;
+          }
+          if (typeof result.views === 'number' && typeof reel.views !== 'number') {
+            reel.views = result.views;
+            changed = true;
+          }
+
+          if (changed) {
+            anyUpdated = true;
+            updateReelCardInPlace(reel.shortcode);
+          }
+
+          await new Promise((res) => setTimeout(res, 1500));
+        }
+
+        if (anyUpdated) {
+          queueGithubSync('Actualizar métricas detectadas automáticamente');
+        }
+      } finally {
+        isBatchMetricsRunning = false;
+      }
+    }
+
+    // =========================================================================
+    // WHATSAPP .TXT CHAT PARSER & LOZA BARBER STUDIO ACCOUNT FILTER
+    // =========================================================================
+
+    function parseWhatsAppTimestamp(dateStr, timeStr) {
+      try {
+        const parts = dateStr.split(/[\/\-\.]/).map((p) => parseInt(p, 10));
+        if (parts.length !== 3 || parts.some(isNaN)) return null;
+
+        let day, month, year;
+        if (parts[0] > 1000) {
+          [year, month, day] = parts;
+        } else {
+          [day, month, year] = parts;
+          if (year < 100) year += 2000;
+        }
+
+        let hours = 12;
+        let minutes = 0;
+        if (timeStr) {
+          const isPM = /p\.?\s?m\.?/i.test(timeStr);
+          const isAM = /a\.?\s?m\.?/i.test(timeStr);
+          const timeNums = timeStr.replace(/[^\d:]/g, '').split(':').map((n) => parseInt(n, 10));
+          if (!isNaN(timeNums[0])) hours = timeNums[0];
+          if (!isNaN(timeNums[1])) minutes = timeNums[1];
+          if (isPM && hours < 12) hours += 12;
+          if (isAM && hours === 12) hours = 0;
+        }
+
+        const dt = new Date(year, month - 1, day, hours, minutes, 0);
+        return isNaN(dt.getTime()) ? null : dt.toISOString();
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function extractReelsFromChatText(rawText) {
+      const lines = rawText.split(/\r?\n/);
+      const existingShortcodes = new Set(state.manifest.reels.map((r) => r.shortcode));
+      const seenInThisFile = new Set();
+
+      const msgHeaderRegex = /^\[?(\d{1,4}[\/\-\.]\d{1,2}[\/\-\.]\d{2,4})[,\s]+(\d{1,2}:\d{2}(?::\d{2})?(?:\s?[aApP]\.?\s?[mM]\.?)?)\]?\s*(?:-|\])?\s*([^:]+):\s*(.*)$/;
+      const reelUrlRegex = /https?:\/\/(?:www\.)?instagram\.com\/(?:[\w.]+\/)?reels?\/([A-Za-z0-9_-]+)(?:\/[^\s]*)?/gi;
+      const lozaBarberRegex = /\bloza[\s._-]*barber(?:[\s._-]*studio)?\b/i;
+
+      const messages = [];
+      let currentMsg = null;
+
+      for (const line of lines) {
+        const headerMatch = line.match(msgHeaderRegex);
+        if (headerMatch) {
+          if (currentMsg) messages.push(currentMsg);
+          currentMsg = {
+            dateStr: headerMatch[1],
+            timeStr: headerMatch[2],
+            sender: headerMatch[3].trim(),
+            body: headerMatch[4] || ''
+          };
+        } else if (currentMsg) {
+          currentMsg.body += '\n' + line;
+        } else {
+          currentMsg = {
+            dateStr: '',
+            timeStr: '',
+            sender: 'Chat WhatsApp',
+            body: line
+          };
+        }
+      }
+      if (currentMsg) messages.push(currentMsg);
+
+      let totalDetected = 0;
+      let filteredLozaBarber = 0;
+      let duplicateCount = 0;
+      const newReels = [];
+
+      messages.forEach((msg, idx) => {
+        reelUrlRegex.lastIndex = 0;
+        let match;
+        while ((match = reelUrlRegex.exec(msg.body)) !== null) {
+          totalDetected++;
+          const fullUrl = match[0];
+          const shortcode = match[1];
+
+          const isFromLozaBarber =
+            lozaBarberRegex.test(fullUrl) ||
+            lozaBarberRegex.test(msg.body) ||
+            lozaBarberRegex.test(msg.sender);
+
+          if (isFromLozaBarber) {
+            filteredLozaBarber++;
+            continue;
+          }
+
+          if (existingShortcodes.has(shortcode) || seenInThisFile.has(shortcode)) {
+            duplicateCount++;
+            continue;
+          }
+
+          seenInThisFile.add(shortcode);
+
+          const extractedMetrics = extractMetricsFromText(msg.body);
+          const parsedIso = parseWhatsAppTimestamp(msg.dateStr, msg.timeStr);
+          const fallbackIso = new Date(Date.now() + idx * 1000).toISOString();
+
+          newReels.push({
+            id: `reel_${shortcode}`,
+            shortcode: shortcode,
+            url: `https://www.instagram.com/reel/${shortcode}/`,
+            sender: msg.sender || 'Contacto',
+            sharedAt: parsedIso || fallbackIso,
+            importedAt: new Date().toISOString(),
+            comment: '',
+            guestComment: '',
+            tags: [],
+            reviewed: false,
+            likes: extractedMetrics.likes,
+            views: extractedMetrics.views
+          });
+        }
+      });
+
+      return {
+        totalDetected,
+        filteredLozaBarber,
+        duplicateCount,
+        newReels
+      };
+    }
+
+    function openUploadModal() {
+      if (!isEditorMode()) {
+        showToast('Solo el Editor de vídeos puede importar chats de WhatsApp.', 'warning');
+        openRoleModal();
+        return;
+      }
+      document.getElementById('parsePreviewBox').classList.add('hidden');
+      document.getElementById('chatFileInput').value = '';
+      state.pendingImportReels = [];
+      openModal('uploadModal');
+    }
+
+    async function handleChatFileSelected(file) {
+      if (!isEditorMode()) {
+        showToast('Solo el Editor de vídeos puede importar chats de WhatsApp.', 'warning');
+        return;
+      }
+      if (!file) return;
+
+      if (isGithubConfigured()) {
+        await fetchManifestFromGitHub(true);
+      }
+
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const text = e.target.result || '';
+        const stats = extractReelsFromChatText(text);
+        state.pendingImportReels = stats.newReels;
+
+        document.getElementById('statTotalFound').textContent = stats.totalDetected;
+        document.getElementById('statFilteredSid').textContent = stats.filteredLozaBarber;
+        document.getElementById('statDuplicates').textContent = stats.duplicateCount;
+        document.getElementById('statNewReels').textContent = stats.newReels.length;
+
+        const previewBox = document.getElementById('parsePreviewBox');
+        previewBox.classList.remove('hidden');
+
+        const confirmBtn = document.getElementById('btnConfirmImport');
+        if (stats.newReels.length === 0) {
+          confirmBtn.disabled = true;
+          confirmBtn.classList.add('opacity-50', 'cursor-not-allowed');
+          showToast('No se encontraron Reels nuevos que añadir.', 'info');
+        } else {
+          confirmBtn.disabled = false;
+          confirmBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+        }
+      };
+      reader.readAsText(file, 'UTF-8');
+    }
+
+    // =========================================================================
+    // REEL NOTES (SEPARATE EDITOR & GUEST), TAGS & SOFT-DELETE / ARCHIVE ACTIONS
+    // =========================================================================
+
+    function buildReelTagsAndStatusHtml(reel) {
+      const editorActive = isEditorMode();
+      const isDeletedView = state.activeTab === 'deleted';
+      const hasEditor = hasEditorComment(reel);
+      const hasGuest = hasGuestComment(reel);
+      const assignedTagIds = Array.isArray(reel.tags) ? reel.tags : [];
+      const availableTags = state.manifest.tags.filter((t) => !assignedTagIds.includes(t.id));
+
+      const assignedBadgesHtml = assignedTagIds
+        .map((tId) => {
+          const tagObj = state.manifest.tags.find((t) => t.id === tId);
+          if (!tagObj) return '';
+          const colorCls = TAG_COLOR_STYLES[tagObj.color] || TAG_COLOR_STYLES.emerald;
+          return `
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold border ${colorCls}">
+              ${escapeHtml(tagObj.label)}
+              ${
+                editorActive && !isDeletedView
+                  ? `<button type="button" onclick="removeTagFromReel('${escapeHtml(reel.shortcode)}', '${escapeHtml(tagObj.id)}')" class="hover:opacity-70" title="Quitar etiqueta">&times;</button>`
+                  : ''
+              }
+            </span>
+          `;
+        })
+        .join('');
+
+      const tagSelectHtml =
+        editorActive && !isDeletedView
+          ? `
+          <div class="inline-flex flex-wrap items-center gap-1.5">
+            <select onchange="handleReelTagSelect(this, '${escapeHtml(reel.shortcode)}')"
+              class="studio-select text-xs font-bold px-3 py-1.5 rounded-xl bg-studio-lightWell dark:bg-studio-darkWell border border-studio-lightBorder dark:border-studio-darkBorder text-black dark:text-white focus:ring-2 focus:ring-mist-500 focus:outline-none cursor-pointer">
+              <option value="">+ Añadir etiqueta...</option>
+              ${availableTags.map((t) => `<option value="${escapeHtml(t.id)}">${escapeHtml(t.label)}</option>`).join('')}
+              <option value="__create_new__">+ Crear nueva etiqueta...</option>
+            </select>
+            <button type="button" onclick="openTagManagerModal('${escapeHtml(reel.shortcode)}')"
+              class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-mist-400/20 hover:bg-mist-400/35 text-black dark:text-mist-200 border border-mist-500/40 transition-all"
+              title="Crear una nueva etiqueta y asignarla a este Reel">
+              <i data-lucide="plus" class="w-3 h-3"></i>
+              <span>Nueva etiqueta</span>
+            </button>
+          </div>
+        `
+          : '';
+
+      const statusPill = isDeletedView
+        ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-rose-500/15 text-rose-700 dark:text-rose-300 border border-rose-500/35"><i data-lucide="archive-x" class="w-3 h-3"></i> Eliminado</span>`
+        : hasEditor && hasGuest
+          ? `<div class="flex flex-wrap items-center gap-1.5">
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-black text-white dark:bg-white dark:text-black border border-mist-400/50"><i data-lucide="clapperboard" class="w-3 h-3"></i> Editor</span>
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-mist-400/25 text-black dark:text-mist-200 border border-mist-500/45"><i data-lucide="user" class="w-3 h-3"></i> Invitado</span>
+            </div>`
+          : hasEditor
+            ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-black text-white dark:bg-white dark:text-black border border-mist-400/50"><i data-lucide="clapperboard" class="w-3 h-3"></i> Comentado (Editor)</span>`
+            : hasGuest
+              ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-mist-400/25 text-black dark:text-mist-200 border border-mist-500/45"><i data-lucide="user" class="w-3 h-3"></i> Nota de Invitado</span>`
+              : `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-studio-lightWell dark:bg-studio-darkWell text-neutral-700 dark:text-mist-300 border border-studio-lightBorder dark:border-studio-darkBorder"><i data-lucide="clock" class="w-3 h-3 text-mist-600 dark:text-mist-400"></i> Pendiente de review</span>`;
+
+      const tagsRowHtml =
+        assignedBadgesHtml || tagSelectHtml
+          ? `<div class="flex items-center gap-1.5 flex-wrap pt-1">
+              ${assignedBadgesHtml}
+              ${tagSelectHtml}
+            </div>`
+          : `<div class="text-[11px] text-neutral-500 dark:text-mist-300/60 italic pt-0.5">Sin etiquetas asignadas</div>`;
+
+      return {
+        statusPill,
+        tagsRowHtml
+      };
+    }
+
+    function updateReelCardInPlace(shortcode) {
+      const reel = state.manifest.reels.find((r) => r.shortcode === shortcode);
+      const cardEl = document.getElementById(`reel-card-${shortcode}`);
+      if (!reel || !cardEl) return;
+
+      const { statusPill, tagsRowHtml } = buildReelTagsAndStatusHtml(reel);
+
+      const statusSlot = cardEl.querySelector('.reel-status-slot');
+      if (statusSlot) statusSlot.innerHTML = statusPill;
+
+      const tagsSlot = cardEl.querySelector('.reel-tags-slot');
+      if (tagsSlot) tagsSlot.innerHTML = tagsRowHtml;
+
+      const likesSlot = cardEl.querySelector('.reel-likes-slot');
+      if (likesSlot) {
+        likesSlot.textContent = typeof reel.likes === 'number' ? formatCompactMetric(reel.likes) : '—';
+      }
+
+      const viewsSlot = cardEl.querySelector('.reel-views-slot');
+      if (viewsSlot) {
+        viewsSlot.textContent = typeof reel.views === 'number' ? formatCompactMetric(reel.views) : '—';
+      }
+
+      const updatedSlot = cardEl.querySelector('.reel-updated-slot');
+      if (updatedSlot) {
+        updatedSlot.textContent = reel.updatedAt
+          ? `Última edición: ${formatDisplayDate(reel.updatedAt)}`
+          : 'Sin ediciones aún';
+      }
+
+      lucide.createIcons({ nodes: [cardEl] });
+    }
+
+    function saveReelReview(shortcode, isAutoBlur = false, targetRole = null) {
+      const reel = state.manifest.reels.find((r) => r.shortcode === shortcode);
+      if (!reel || reel.deleted) return;
+
+      const roleToSave = targetRole || (isEditorMode() ? 'editor' : 'guest');
+
+      if (roleToSave === 'editor') {
+        if (!isEditorMode()) {
+          showToast('Solo el Editor de vídeos puede modificar la nota del Editor.', 'warning');
+          return;
+        }
+        const editorTextarea = document.getElementById(`editor-comment-input-${shortcode}`);
+        const newEditorComment = editorTextarea ? editorTextarea.value.trim() : '';
+
+        if (isAutoBlur && newEditorComment === (reel.comment || '')) {
+          return;
+        }
+        reel.comment = newEditorComment;
+      } else {
+        const guestTextarea = document.getElementById(`guest-comment-input-${shortcode}`);
+        const newGuestComment = guestTextarea ? guestTextarea.value.trim() : '';
+
+        if (isAutoBlur && newGuestComment === (reel.guestComment || '')) {
+          return;
+        }
+        reel.guestComment = newGuestComment;
+      }
+
+      reel.reviewed = Boolean(hasEditorComment(reel) || hasGuestComment(reel) || (reel.tags && reel.tags.length > 0));
+      reel.updatedAt = new Date().toISOString();
+
+      if (!isAutoBlur && (state.activeTab === 'reviews' || state.activeTab === 'commented')) {
+        renderAll();
+      } else {
+        updateReelCardInPlace(shortcode);
+        updateTabBadges();
+      }
+
+      const roleLabel = roleToSave === 'editor' ? 'del Editor' : 'de Invitado';
+      queueGithubSync(`Actualizar nota ${roleLabel} en Reel ${shortcode}`);
+      if (!isAutoBlur) {
+        showToast(`Nota ${roleLabel} guardada al instante.`, 'success');
+      }
+    }
+
+    function handleReelTagSelect(selectEl, shortcode) {
+      const val = selectEl.value;
+      selectEl.value = '';
+      if (!val) return;
+      if (val === '__create_new__') {
+        openTagManagerModal(shortcode);
+        return;
+      }
+      addTagToReel(shortcode, val);
+    }
+
+    function addTagToReel(shortcode, tagId) {
+      if (!isEditorMode()) {
+        showToast('Solo el Editor de vídeos puede asignar etiquetas.', 'warning');
+        return;
+      }
+      const reel = state.manifest.reels.find((r) => r.shortcode === shortcode);
+      if (!reel || reel.deleted) return;
+      if (!Array.isArray(reel.tags)) reel.tags = [];
+      if (reel.tags.includes(tagId)) return;
+
+      reel.tags.push(tagId);
+      reel.reviewed = Boolean(isReelCommented(reel) || reel.tags.length > 0);
+      reel.updatedAt = new Date().toISOString();
+
+      updateReelCardInPlace(shortcode);
+      renderTagFilterBar();
+      queueGithubSync(`Asignar etiqueta en Reel ${shortcode}`);
+    }
+
+    function removeTagFromReel(shortcode, tagId) {
+      if (!isEditorMode()) {
+        showToast('Solo el Editor de vídeos puede quitar etiquetas.', 'warning');
+        return;
+      }
+      const reel = state.manifest.reels.find((r) => r.shortcode === shortcode);
+      if (!reel || !Array.isArray(reel.tags)) return;
+
+      reel.tags = reel.tags.filter((t) => t !== tagId);
+      reel.reviewed = Boolean(isReelCommented(reel) || reel.tags.length > 0);
+      reel.updatedAt = new Date().toISOString();
+
+      updateReelCardInPlace(shortcode);
+      renderTagFilterBar();
+      queueGithubSync(`Quitar etiqueta en Reel ${shortcode}`);
+    }
+
+    async function deleteReel(shortcode) {
+      if (!isEditorMode()) {
+        showToast('Solo el Editor de vídeos puede eliminar Reels.', 'warning');
+        return;
+      }
+      const reel = state.manifest.reels.find((r) => r.shortcode === shortcode);
+      if (!reel) return;
+
+      const confirmed = await showConfirmDialog(
+        'Eliminar Reel de las vistas principales',
+        `El Reel #${shortcode} se retirará de Reviews, Comentados y Todos los Reels, pero permanecerá guardado en la base de datos dentro de Eliminados.`,
+        'Mover a Eliminados'
+      );
+      if (!confirmed) return;
+
+      reel.deleted = true;
+      reel.deletedAt = new Date().toISOString();
+
+      renderAll();
+      queueGithubSync(`Mover Reel ${shortcode} a Eliminados`);
+      showToast('Reel movido a Eliminados (conservado en manifest.json).', 'info');
+    }
+
+    function restoreReel(shortcode) {
+      if (!isEditorMode()) {
+        showToast('Solo el Editor de vídeos puede restaurar Reels.', 'warning');
+        return;
+      }
+      const reel = state.manifest.reels.find((r) => r.shortcode === shortcode);
+      if (!reel) return;
+
+      reel.deleted = false;
+      delete reel.deletedAt;
+      reel.updatedAt = new Date().toISOString();
+
+      renderAll();
+      queueGithubSync(`Restaurar Reel ${shortcode} desde Eliminados`);
+      showToast('Reel restaurado a las pestañas principales.', 'success');
+    }
+
+    // =========================================================================
+    // GLOBAL TAG MANAGEMENT & FILTERING
+    // =========================================================================
+
+    function openTagManagerModal(targetShortcode = null) {
+      state.pendingTagAssignShortcode = targetShortcode || null;
+      const hintEl = document.getElementById('tagAssignTargetHint');
+      const newTagForm = document.getElementById('newTagForm');
+
+      if (hintEl) {
+        if (targetShortcode) {
+          hintEl.textContent = `Se asignará a #${targetShortcode}`;
+          hintEl.classList.remove('hidden');
+        } else {
+          hintEl.textContent = '';
+          hintEl.classList.add('hidden');
+        }
+      }
+
+      if (newTagForm) {
+        newTagForm.classList.toggle('opacity-60', !isEditorMode());
+      }
+
+      renderTagManagerList();
+      openModal('tagManagerModal');
+
+      if (isEditorMode()) {
+        const input = document.getElementById('newTagName');
+        if (input) setTimeout(() => input.focus(), 80);
+      }
+    }
+
+    function renderTagManagerList() {
+      const listEl = document.getElementById('tagManagerList');
+      if (!listEl) return;
+
+      const activeReels = state.manifest.reels.filter((r) => !r.deleted);
+      const editorActive = isEditorMode();
+
+      listEl.innerHTML = state.manifest.tags
+        .map((tag) => {
+          const usageCount = activeReels.filter((r) => Array.isArray(r.tags) && r.tags.includes(tag.id)).length;
+          const colorCls = TAG_COLOR_STYLES[tag.color] || TAG_COLOR_STYLES.emerald;
+          const isBuiltIn = tag.id === 'factible' || tag.id === 'necesita-desarrollo';
+
+          return `
+            <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-studio-lightWell dark:bg-studio-darkWell border border-studio-lightBorder dark:border-studio-darkBorder">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="px-2.5 py-0.5 rounded-lg text-xs font-bold border truncate ${colorCls}">${escapeHtml(tag.label)}</span>
+                <span class="text-[11px] text-neutral-500 dark:text-mist-300/70 shrink-0">${usageCount} ${usageCount === 1 ? 'Reel' : 'Reels'}</span>
+              </div>
+              ${
+                editorActive && !isBuiltIn
+                  ? `<button type="button" onclick="deleteGlobalTag('${escapeHtml(tag.id)}')" class="p-1.5 rounded-lg text-neutral-500 hover:text-rose-500 hover:bg-rose-500/10 transition-all" title="Eliminar etiqueta">
+                      <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                    </button>`
+                  : `<span class="text-[10px] text-neutral-500 dark:text-mist-300/60 px-1.5">${isBuiltIn ? 'Base' : ''}</span>`
+              }
+            </div>
+          `;
+        })
+        .join('');
+
+      lucide.createIcons({ nodes: [listEl] });
+    }
+
+    function deleteGlobalTag(tagId) {
+      if (!isEditorMode()) return;
+      state.manifest.tags = state.manifest.tags.filter((t) => t.id !== tagId);
+      state.manifest.reels.forEach((r) => {
+        if (Array.isArray(r.tags)) {
+          r.tags = r.tags.filter((t) => t !== tagId);
+        }
+      });
+      state.filters.selectedTags = state.filters.selectedTags.filter((t) => t !== tagId);
+
+      renderTagManagerList();
+      renderAll();
+      queueGithubSync(`Eliminar etiqueta global ${tagId}`);
+    }
+
+    function toggleFilterTag(tagId) {
+      if (state.filters.selectedTags.includes(tagId)) {
+        state.filters.selectedTags = state.filters.selectedTags.filter((id) => id !== tagId);
+      } else {
+        state.filters.selectedTags.push(tagId);
+      }
+      state.paginationLimit = 10;
+      renderAll();
+    }
+
+    function clearTagFilters() {
+      state.filters.selectedTags = [];
+      state.paginationLimit = 10;
+      renderAll();
+    }
+
+    function resetFilters() {
+      state.filters.selectedTags = [];
+      state.filters.searchQuery = '';
+      const searchEl = document.getElementById('searchInput');
+      if (searchEl) searchEl.value = '';
+      state.paginationLimit = 10;
+      renderAll();
+    }
+
+    function renderTagFilterBar() {
+      const container = document.getElementById('tagFilterContainer');
+      if (!container) return;
+
+      const activeReels = state.manifest.reels.filter((r) => !r.deleted);
+      const editorActive = isEditorMode();
+
+      const chipsHtml = state.manifest.tags
+        .map((tag) => {
+          const isSelected = state.filters.selectedTags.includes(tag.id);
+          const count = activeReels.filter((r) => Array.isArray(r.tags) && r.tags.includes(tag.id)).length;
+          const baseColorCls = TAG_COLOR_STYLES[tag.color] || TAG_COLOR_STYLES.emerald;
+
+          const activeCls = isSelected
+            ? 'ring-2 ring-mist-500 dark:ring-mist-300 shadow-sm font-extrabold scale-[1.02]'
+            : 'opacity-85 hover:opacity-100 font-semibold';
+
+          return `
+            <button type="button" onclick="toggleFilterTag('${escapeHtml(tag.id)}')"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs border transition-all ${baseColorCls} ${activeCls}">
+              <span>${escapeHtml(tag.label)}</span>
+              <span class="text-[10px] opacity-75">(${count})</span>
+            </button>
+          `;
+        })
+        .join('');
+
+      const clearChipHtml =
+        state.filters.selectedTags.length > 0
+          ? `<button type="button" onclick="clearTagFilters()" class="px-2.5 py-1.5 rounded-xl text-xs font-bold text-rose-600 dark:text-rose-400 hover:bg-rose-500/10 transition-all">Limpiar filtros</button>`
+          : '';
+
+      const createChipHtml = editorActive
+        ? `<button type="button" onclick="openTagManagerModal(null)"
+            class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-bold bg-studio-lightWell hover:bg-mist-200/70 dark:bg-studio-darkWell dark:hover:bg-mist-900/40 text-black dark:text-mist-200 border border-dashed border-mist-500/60 hover:border-black dark:hover:border-white transition-all">
+            <i data-lucide="plus" class="w-3.5 h-3.5 text-mist-600 dark:text-mist-400"></i>
+            <span>Nueva etiqueta</span>
+          </button>`
+        : '';
+
+      container.innerHTML = `${chipsHtml}${clearChipHtml}${createChipHtml}`;
+      lucide.createIcons({ nodes: [container] });
+    }
+
+    // =========================================================================
+    // FILTERING, SORTING & RENDERING PIPELINE
+    // =========================================================================
+
+    function hasEditorComment(reel) {
+      return Boolean(reel && typeof reel.comment === 'string' && reel.comment.trim().length > 0);
+    }
+
+    function hasGuestComment(reel) {
+      return Boolean(reel && typeof reel.guestComment === 'string' && reel.guestComment.trim().length > 0);
+    }
+
+    function isReelCommented(reel) {
+      return hasEditorComment(reel) || hasGuestComment(reel);
+    }
+
+    function updateTabBadges() {
+      const activeReels = state.manifest.reels.filter((r) => !r.deleted);
+      const deletedReels = state.manifest.reels.filter((r) => Boolean(r.deleted));
+
+      const pendingCount = activeReels.filter((r) => !isReelCommented(r)).length;
+      const commentedCount = activeReels.filter((r) => isReelCommented(r)).length;
+
+      document.getElementById('badgeReviews').textContent = pendingCount;
+      document.getElementById('badgeCommented').textContent = commentedCount;
+      document.getElementById('badgeAll').textContent = activeReels.length;
+      document.getElementById('badgeDeleted').textContent = deletedReels.length;
+    }
+
+    function formatDisplayDate(isoStr) {
+      if (!isoStr) return 'Fecha desconocida';
+      const dt = new Date(isoStr);
+      if (isNaN(dt.getTime())) return 'Fecha desconocida';
+      return dt.toLocaleDateString('es-ES', {
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit'
+      });
+    }
+
+    function toggleReelAmbient(shortcode) {
+      const wrapper = document.getElementById(`reel-frame-${shortcode}`);
+      if (wrapper) {
+        wrapper.classList.toggle('dim-ambient');
+      }
+    }
+
+    function getFilteredAndSortedReels() {
+      let list = [...state.manifest.reels];
+
+      if (state.activeTab === 'deleted') {
+        list = list.filter((r) => Boolean(r.deleted));
+      } else {
+        list = list.filter((r) => !r.deleted);
+        if (state.activeTab === 'reviews') {
+          list = list.filter((r) => !isReelCommented(r));
+        } else if (state.activeTab === 'commented') {
+          list = list.filter((r) => isReelCommented(r));
+        }
+      }
+
+      if (state.filters.selectedTags.length > 0) {
+        list = list.filter((r) => {
+          const rTags = Array.isArray(r.tags) ? r.tags : [];
+          return state.filters.selectedTags.every((tId) => rTags.includes(tId));
+        });
+      }
+
+      const q = state.filters.searchQuery.trim().toLowerCase();
+      if (q) {
+        list = list.filter((r) => {
+          const tagLabels = (Array.isArray(r.tags) ? r.tags : [])
+            .map((tId) => {
+              const found = state.manifest.tags.find((t) => t.id === tId);
+              return found ? found.label.toLowerCase() : '';
+            })
+            .join(' ');
+
+          return (
+            (r.shortcode && r.shortcode.toLowerCase().includes(q)) ||
+            (r.sender && r.sender.toLowerCase().includes(q)) ||
+            (r.comment && r.comment.toLowerCase().includes(q)) ||
+            (r.guestComment && r.guestComment.toLowerCase().includes(q)) ||
+            (r.url && r.url.toLowerCase().includes(q)) ||
+            tagLabels.includes(q)
+          );
+        });
+      }
+
+      const sortBy = state.filters.sortBy;
+      list.sort((a, b) => {
+        const timeA = new Date(a.sharedAt || a.importedAt || 0).getTime();
+        const timeB = new Date(b.sharedAt || b.importedAt || 0).getTime();
+        const commA = isReelCommented(a) ? 1 : 0;
+        const commB = isReelCommented(b) ? 1 : 0;
+        const likesA = typeof a.likes === 'number' ? a.likes : -1;
+        const likesB = typeof b.likes === 'number' ? b.likes : -1;
+        const viewsA = typeof a.views === 'number' ? a.views : -1;
+        const viewsB = typeof b.views === 'number' ? b.views : -1;
+
+        if (sortBy === 'uncommented_first') {
+          if (commA !== commB) return commA - commB;
+          return timeB - timeA;
+        }
+        if (sortBy === 'commented_first') {
+          if (commA !== commB) return commB - commA;
+          return timeB - timeA;
+        }
+        if (sortBy === 'likes_desc') {
+          if (likesB !== likesA) return likesB - likesA;
+          return timeB - timeA;
+        }
+        if (sortBy === 'views_desc') {
+          if (viewsB !== viewsA) return viewsB - viewsA;
+          return timeB - timeA;
+        }
+        if (sortBy === 'oldest') {
+          return timeA - timeB;
+        }
+        return timeB - timeA;
+      });
+
+      return list;
+    }
+
+    function renderAll() {
+      updateTabBadges();
+      renderTagFilterBar();
+
+      const viewTitle = document.getElementById('viewTitle');
+      const viewSubtitle = document.getElementById('viewSubtitle');
+      const isDeletedView = state.activeTab === 'deleted';
+      const editorActive = isEditorMode();
+
+      if (state.activeTab === 'reviews') {
+        viewTitle.textContent = 'Reviews pendientes';
+        viewSubtitle.textContent = 'Reels sin notas todavía. Al guardar una nota de Editor o Invitado pasan automáticamente a Comentados.';
+      } else if (state.activeTab === 'commented') {
+        viewTitle.textContent = 'Reels comentados';
+        viewSubtitle.textContent = 'Reels que ya cuentan con notas del Editor de vídeos y/o del Invitado.';
+      } else if (state.activeTab === 'deleted') {
+        viewTitle.textContent = 'Archivo de Reels eliminados';
+        viewSubtitle.textContent = 'Reels retirados de las vistas principales pero conservados en manifest.json.';
+      } else {
+        viewTitle.textContent = 'Base de datos completa (Todos los Reels)';
+        viewSubtitle.textContent = 'Explora todos los Reels activos, filtra por etiquetas y ordena por métricas o estado.';
+      }
+
+      const matchingReels = getFilteredAndSortedReels();
+      const totalMatching = matchingReels.length;
+      const visibleReels = matchingReels.slice(0, state.paginationLimit);
+
+      document.getElementById('resultsCounter').textContent = `Mostrando ${visibleReels.length} de ${totalMatching} Reels`;
+
+      const feedContainer = document.getElementById('reelsFeedContainer');
+      const emptyState = document.getElementById('emptyState');
+      const loadMoreWrapper = document.getElementById('loadMoreWrapper');
+      const btnResetFilters = document.getElementById('btnResetFilters');
+
+      if (totalMatching === 0) {
+        feedContainer.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        loadMoreWrapper.classList.add('hidden');
+        const hasFilters = state.filters.selectedTags.length > 0 || state.filters.searchQuery.trim().length > 0;
+        btnResetFilters.classList.toggle('hidden', !hasFilters);
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+
+      feedContainer.innerHTML = visibleReels
+        .map((reel) => {
+          const { statusPill, tagsRowHtml } = buildReelTagsAndStatusHtml(reel);
+          const likesLabel = typeof reel.likes === 'number' ? formatCompactMetric(reel.likes) : '—';
+          const viewsLabel = typeof reel.views === 'number' ? formatCompactMetric(reel.views) : '—';
+          const hasEditor = hasEditorComment(reel);
+          const hasGuest = hasGuestComment(reel);
+
+          let notesSectionHtml = '';
+          if (isDeletedView) {
+            if (!hasEditor && !hasGuest) {
+              notesSectionHtml = `
+                <div class="w-full min-h-[110px] p-4 rounded-2xl text-sm bg-studio-lightWell dark:bg-studio-darkWell border border-studio-lightBorder dark:border-studio-darkBorder text-neutral-500 dark:text-mist-300/60 italic">
+                  Sin notas registradas todavía.
+                </div>
+              `;
+            } else {
+              notesSectionHtml = `
+                ${
+                  hasEditor
+                    ? `<div class="p-4 rounded-2xl bg-black/5 dark:bg-white/5 border border-black/20 dark:border-white/25 space-y-1.5">
+                        <div class="flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-black dark:text-white">
+                          <i data-lucide="clapperboard" class="w-3.5 h-3.5"></i>
+                          <span>Nota del Editor de vídeos</span>
+                        </div>
+                        <div class="text-sm text-black dark:text-white leading-relaxed whitespace-pre-wrap">${escapeHtml(reel.comment)}</div>
+                      </div>`
+                    : ''
+                }
+                ${
+                  hasGuest
+                    ? `<div class="p-4 rounded-2xl bg-mist-400/15 dark:bg-mist-900/35 border border-mist-500/35 space-y-1.5">
+                        <div class="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-mist-700 dark:text-mist-300">
+                          <i data-lucide="user" class="w-3.5 h-3.5"></i>
+                          <span>Nota del Invitado</span>
+                        </div>
+                        <div class="text-sm text-black dark:text-white leading-relaxed whitespace-pre-wrap">${escapeHtml(reel.guestComment)}</div>
+                      </div>`
+                    : ''
+                }
+              `;
+            }
+          } else if (editorActive) {
+            notesSectionHtml = `
+              <!-- Editable Editor Note -->
+              <div class="space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <label for="editor-comment-input-${escapeHtml(reel.shortcode)}" class="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-black dark:text-white">
+                    <i data-lucide="clapperboard" class="w-3.5 h-3.5 text-mist-600 dark:text-mist-400"></i>
+                    <span>Nota del Editor de vídeos</span>
+                  </label>
+                  <span class="text-[11px] text-neutral-500 dark:text-mist-300/70">Autoguardado al salir o Ctrl+Enter</span>
+                </div>
+                <textarea
+                  id="editor-comment-input-${escapeHtml(reel.shortcode)}"
+                  rows="4"
+                  onblur="saveReelReview('${escapeHtml(reel.shortcode)}', true, 'editor')"
+                  onkeydown="if((event.ctrlKey||event.metaKey)&&event.key==='Enter'){event.preventDefault();saveReelReview('${escapeHtml(reel.shortcode)}', false, 'editor');}"
+                  placeholder="Escribe aquí tu análisis de edición, estructura de guion, ritmo o indicaciones para Loza Barber Studio..."
+                  class="w-full p-4 rounded-2xl text-sm bg-studio-lightWell dark:bg-studio-darkWell text-black dark:text-white placeholder:text-neutral-500 dark:placeholder:text-mist-300/45 border border-studio-lightBorder dark:border-studio-darkBorder focus:ring-2 focus:ring-mist-500 dark:focus:ring-mist-400 focus:outline-none leading-relaxed resize-y transition-all"
+                >${escapeHtml(reel.comment || '')}</textarea>
+              </div>
+
+              <!-- Read-only Guest Note (Displayed alongside Editor note whenever present) -->
+              ${
+                hasGuest
+                  ? `<div class="p-4 rounded-2xl bg-mist-400/15 dark:bg-mist-900/35 border border-mist-500/40 space-y-1.5">
+                      <div class="flex items-center justify-between gap-2">
+                        <span class="flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-black dark:text-mist-200">
+                          <i data-lucide="user" class="w-3.5 h-3.5 text-mist-600 dark:text-mist-400"></i>
+                          <span>Nota del Invitado</span>
+                        </span>
+                        <span class="text-[10px] font-semibold text-mist-700 dark:text-mist-300">Aportación externa</span>
+                      </div>
+                      <div class="text-sm text-black dark:text-white leading-relaxed whitespace-pre-wrap">${escapeHtml(reel.guestComment)}</div>
+                    </div>`
+                  : ''
+              }
+            `;
+          } else {
+            notesSectionHtml = `
+              <!-- Read-only Editor Note (Locked for Guest) -->
+              ${
+                hasEditor
+                  ? `<div class="p-4 rounded-2xl bg-black/5 dark:bg-white/5 border border-black/20 dark:border-white/25 space-y-1.5">
+                      <div class="flex items-center justify-between gap-2">
+                        <span class="flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-black dark:text-white">
+                          <i data-lucide="clapperboard" class="w-3.5 h-3.5 text-mist-600 dark:text-mist-400"></i>
+                          <span>Nota del Editor de vídeos</span>
+                        </span>
+                        <span class="inline-flex items-center gap-1 text-[10px] font-bold text-neutral-600 dark:text-mist-300">
+                          <i data-lucide="lock" class="w-3 h-3 text-mist-600 dark:text-mist-400"></i> Solo lectura
+                        </span>
+                      </div>
+                      <div class="text-sm text-black dark:text-white leading-relaxed whitespace-pre-wrap">${escapeHtml(reel.comment)}</div>
+                    </div>`
+                  : ''
+              }
+
+              <!-- Editable Guest Note -->
+              <div class="space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <label for="guest-comment-input-${escapeHtml(reel.shortcode)}" class="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-mist-700 dark:text-mist-300">
+                    <i data-lucide="user" class="w-3.5 h-3.5"></i>
+                    <span>Nota del Invitado</span>
+                  </label>
+                  <span class="text-[11px] text-neutral-500 dark:text-mist-300/70">Autoguardado al salir o Ctrl+Enter</span>
+                </div>
+                <textarea
+                  id="guest-comment-input-${escapeHtml(reel.shortcode)}"
+                  rows="4"
+                  onblur="saveReelReview('${escapeHtml(reel.shortcode)}', true, 'guest')"
+                  onkeydown="if((event.ctrlKey||event.metaKey)&&event.key==='Enter'){event.preventDefault();saveReelReview('${escapeHtml(reel.shortcode)}', false, 'guest');}"
+                  placeholder="Añade aquí tu nota o valoración como invitado (no modifica la nota del Editor)..."
+                  class="w-full p-4 rounded-2xl text-sm bg-studio-lightWell dark:bg-studio-darkWell text-black dark:text-white placeholder:text-neutral-500 dark:placeholder:text-mist-300/45 border border-studio-lightBorder dark:border-studio-darkBorder focus:ring-2 focus:ring-mist-500 focus:outline-none leading-relaxed resize-y transition-all"
+                >${escapeHtml(reel.guestComment || '')}</textarea>
+              </div>
+            `;
+          }
+
+          return `
+            <article id="reel-card-${escapeHtml(reel.shortcode)}"
+              class="rounded-3xl bg-studio-lightCard dark:bg-studio-darkCard border border-studio-lightBorder dark:border-studio-darkBorder mist-card-shadow hover:border-mist-500 dark:hover:border-mist-400 transition-all overflow-hidden">
+              <div class="grid grid-cols-1 lg:grid-cols-12">
+
+                <!-- LEFT COLUMN: Enlarged Instagram Reel Studio Player -->
+                <div class="lg:col-span-5 xl:col-span-5 p-2.5 sm:p-3.5 bg-studio-lightWell dark:bg-studio-darkWell border-b lg:border-b-0 lg:border-r border-studio-lightBorder dark:border-studio-darkBorder flex flex-col justify-between gap-2.5">
+                  <div class="flex items-center justify-between gap-2 px-1">
+                    <span class="text-xs font-mono font-extrabold text-black dark:text-mist-200 truncate">#${escapeHtml(reel.shortcode)}</span>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                      <button type="button" onclick="toggleReelAmbient('${escapeHtml(reel.shortcode)}')"
+                        class="px-2 py-1 rounded-lg text-[11px] font-bold bg-white dark:bg-studio-darkCard hover:bg-mist-200/70 dark:hover:bg-mist-900/50 text-black dark:text-white border border-studio-lightBorder dark:border-studio-darkBorder transition-all"
+                        title="Alternar confort visual en modo oscuro">
+                        Brillo
+                      </button>
+                      <a href="${escapeHtml(reel.url)}" target="_blank" rel="noopener noreferrer"
+                        class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-black text-white hover:bg-neutral-800 dark:bg-white dark:text-black dark:hover:bg-mist-100 border border-mist-400/50 transition-all">
+                        <span>Instagram</span>
+                        <i data-lucide="external-link" class="w-3 h-3"></i>
+                      </a>
+                    </div>
+                  </div>
+
+                  <div id="reel-frame-${escapeHtml(reel.shortcode)}"
+                    class="reel-iframe-wrapper dim-ambient w-full max-w-[430px] mx-auto h-[660px] sm:h-[710px] rounded-2xl overflow-hidden bg-[#08090a] border border-studio-lightBorder dark:border-studio-darkBorder shadow-inner">
+                    <iframe
+                      class="lazy-reel-iframe"
+                      data-src="https://www.instagram.com/reel/${encodeURIComponent(reel.shortcode)}/embed/"
+                      title="Instagram Reel ${escapeHtml(reel.shortcode)}"
+                      loading="lazy"
+                      allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+                      allowfullscreen>
+                    </iframe>
+                  </div>
+                </div>
+
+                <!-- RIGHT COLUMN: Metadata, Metrics, Tags & Separate Editor/Guest Notes -->
+                <div class="lg:col-span-7 xl:col-span-7 p-5 sm:p-6 flex flex-col justify-between gap-5">
+                  <div class="space-y-4">
+
+                    <!-- Top Metadata Header -->
+                    <div class="flex flex-wrap items-start justify-between gap-3">
+                      <div class="space-y-1">
+                        <div class="flex flex-wrap items-center gap-2 text-xs text-neutral-600 dark:text-mist-300/80">
+                          <span class="inline-flex items-center gap-1 font-bold text-black dark:text-white">
+                            <i data-lucide="user-circle" class="w-3.5 h-3.5 text-mist-600 dark:text-mist-400"></i>
+                            ${escapeHtml(reel.sender || 'WhatsApp')}
+                          </span>
+                          <span>•</span>
+                          <span>${escapeHtml(formatDisplayDate(reel.sharedAt || reel.importedAt))}</span>
+                        </div>
+                        <div class="reel-status-slot pt-0.5">
+                          ${statusPill}
+                        </div>
+                      </div>
+
+                      ${
+                        editorActive && !isDeletedView
+                          ? `<button type="button" onclick="deleteReel('${escapeHtml(reel.shortcode)}')"
+                              class="p-2 rounded-xl text-neutral-500 hover:text-rose-500 hover:bg-rose-500/10 transition-all"
+                              title="Mover Reel a Eliminados">
+                              <i data-lucide="trash-2" class="w-4 h-4"></i>
+                            </button>`
+                          : ''
+                      }
+                    </div>
+
+                    <!-- Auto-Detected Metrics Pills (Read-only, zero prompts) -->
+                    <div class="flex flex-wrap items-center gap-2">
+                      <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-studio-lightWell dark:bg-studio-darkWell border border-studio-lightBorder dark:border-studio-darkBorder text-black dark:text-white tabular-nums">
+                        <i data-lucide="heart" class="w-3.5 h-3.5 text-mist-600 dark:text-mist-400"></i>
+                        <span class="reel-likes-slot">${escapeHtml(likesLabel)}</span>
+                        <span class="text-neutral-600 dark:text-mist-300/75 font-medium">Me gusta</span>
+                      </span>
+                      <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-studio-lightWell dark:bg-studio-darkWell border border-studio-lightBorder dark:border-studio-darkBorder text-black dark:text-white tabular-nums">
+                        <i data-lucide="eye" class="w-3.5 h-3.5 text-mist-600 dark:text-mist-400"></i>
+                        <span class="reel-views-slot">${escapeHtml(viewsLabel)}</span>
+                        <span class="text-neutral-600 dark:text-mist-300/75 font-medium">Visitas</span>
+                      </span>
+                    </div>
+
+                    <!-- Tags Row -->
+                    <div class="reel-tags-slot">
+                      ${tagsRowHtml}
+                    </div>
+
+                    <!-- Separate Editor & Guest Notes Section -->
+                    <div class="space-y-3.5 pt-1">
+                      ${notesSectionHtml}
+                    </div>
+                  </div>
+
+                  <!-- Bottom Action Bar -->
+                  <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-studio-lightBorder dark:border-studio-darkBorder">
+                    <span class="reel-updated-slot text-[11px] text-neutral-500 dark:text-mist-300/65">
+                      ${reel.updatedAt ? `Última edición: ${escapeHtml(formatDisplayDate(reel.updatedAt))}` : 'Sin ediciones aún'}
+                    </span>
+
+                    ${
+                      isDeletedView
+                        ? editorActive
+                          ? `<button type="button" onclick="restoreReel('${escapeHtml(reel.shortcode)}')"
+                              class="px-5 py-2.5 rounded-xl text-xs font-extrabold bg-black hover:bg-neutral-800 text-white dark:bg-white dark:hover:bg-mist-100 dark:text-black border border-mist-400/50 mist-cta-shadow transition-all flex items-center gap-2">
+                              <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                              <span>Restaurar Reel</span>
+                            </button>`
+                          : `<button type="button" onclick="openRoleModal()"
+                              class="px-4 py-2 rounded-xl text-xs font-bold bg-mist-400/20 hover:bg-mist-400/35 text-black dark:text-white border border-mist-500/45 transition-all flex items-center gap-1.5">
+                              <i data-lucide="unlock" class="w-3.5 h-3.5"></i>
+                              <span>Desbloquear modo Editor</span>
+                            </button>`
+                        : editorActive
+                          ? `<button type="button" onclick="saveReelReview('${escapeHtml(reel.shortcode)}', false, 'editor')"
+                              class="px-5 py-2.5 rounded-xl text-xs font-extrabold bg-black hover:bg-neutral-800 active:scale-[0.98] text-white dark:bg-white dark:hover:bg-mist-100 dark:text-black border border-mist-400/60 mist-cta-shadow transition-all flex items-center gap-2">
+                              <i data-lucide="check" class="w-4 h-4 stroke-[2.5]"></i>
+                              <span>Guardar nota del Editor</span>
+                            </button>`
+                          : `<div class="flex items-center gap-2">
+                              <button type="button" onclick="openRoleModal()"
+                                class="px-3.5 py-2.5 rounded-xl text-xs font-bold bg-studio-lightWell hover:bg-mist-200/70 dark:bg-studio-darkWell dark:hover:bg-mist-900/40 text-black dark:text-white border border-studio-lightBorder dark:border-studio-darkBorder transition-all flex items-center gap-1.5"
+                                title="Desbloquear modo Editor para editar nota del Editor, etiquetas o importar chats">
+                                <i data-lucide="lock" class="w-3.5 h-3.5 text-mist-600 dark:text-mist-400"></i>
+                                <span class="hidden sm:inline">Modo Editor</span>
+                              </button>
+                              <button type="button" onclick="saveReelReview('${escapeHtml(reel.shortcode)}', false, 'guest')"
+                                class="px-5 py-2.5 rounded-xl text-xs font-extrabold bg-mist-400 hover:bg-mist-300 active:scale-[0.98] text-black border border-black/15 mist-cta-shadow transition-all flex items-center gap-2">
+                                <i data-lucide="check" class="w-4 h-4 stroke-[2.5]"></i>
+                                <span>Guardar nota de Invitado</span>
+                              </button>
+                            </div>`
+                    }
+                  </div>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+
+      if (totalMatching > state.paginationLimit) {
+        loadMoreWrapper.classList.remove('hidden');
+        document.getElementById('btnLoadMore').textContent = `Cargar más Reels (${totalMatching - state.paginationLimit} restantes)`;
+      } else {
+        loadMoreWrapper.classList.add('hidden');
+      }
+
+      lucide.createIcons({ nodes: [feedContainer] });
+      initLazyIframes();
+      scheduleBatchMetricsDetection(visibleReels);
+    }
+
+    function initLazyIframes() {
+      const iframes = document.querySelectorAll('iframe.lazy-reel-iframe[data-src]');
+      if (!('IntersectionObserver' in window)) {
+        iframes.forEach((iframe, index) => {
+          setTimeout(() => {
+            if (iframe.dataset.src) {
+              iframe.src = iframe.dataset.src;
+              iframe.removeAttribute('data-src');
+            }
+          }, index * 220);
+        });
+        return;
+      }
+
+      let staggerDelay = 0;
+      const observer = new IntersectionObserver(
+        (entries, obs) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const iframe = entry.target;
+              const delay = staggerDelay;
+              staggerDelay += 220;
+              setTimeout(() => {
+                if (iframe.dataset.src) {
+                  iframe.src = iframe.dataset.src;
+                  iframe.removeAttribute('data-src');
+                }
+              }, delay);
+              obs.unobserve(iframe);
+            }
+          });
+        },
+        { rootMargin: '0px' }
+      );
+
+      iframes.forEach((iframe) => observer.observe(iframe));
+    }
+
+    // =========================================================================
+    // ROLE SWITCHING & PASSWORD AUTHENTICATION
+    // =========================================================================
+
+    function openRoleModal() {
+      document.getElementById('editorLoginError').classList.add('hidden');
+      const pwdInput = document.getElementById('editorPasswordInput');
+      if (pwdInput) pwdInput.value = '';
+      updateRoleUI();
+      openModal('roleModal');
+      if (!isEditorMode() && pwdInput) {
+        setTimeout(() => pwdInput.focus(), 80);
+      }
+    }
+
+    function switchToGuestMode() {
+      state.role = 'guest';
+      sessionStorage.removeItem(STORAGE_KEYS.EDITOR_ROLE);
+      updateRoleUI();
+      closeModal('roleModal');
+      renderAll();
+      showToast('Has cambiado al modo Invitado.', 'info');
+    }
+
+    // =========================================================================
+    // GITHUB MODAL ACTIONS
+    // =========================================================================
+
+    function openGithubModal() {
+      document.getElementById('ghOwner').value = state.config.owner || PERMANENT_REPO.owner;
+      document.getElementById('ghRepo').value = state.config.repo || PERMANENT_REPO.repo;
+      document.getElementById('ghBranch').value = state.config.branch || PERMANENT_REPO.branch;
+      document.getElementById('ghPath').value = state.config.path || PERMANENT_REPO.path;
+      document.getElementById('ghToken').value = state.config.token || '';
+      openModal('githubModal');
+    }
+
+    function disconnectGithub() {
+      state.config.token = '';
+      state.githubSha = null;
+      localStorage.setItem(STORAGE_KEYS.GH_CONFIG, JSON.stringify(state.config));
+      setGithubPermissionAlert(false);
+      updateGithubStatusUI();
+      closeModal('githubModal');
+      showToast('Token PAT eliminado de este navegador.', 'info');
+    }
+
+    // =========================================================================
+    // TAB & DROPDOWN NAVIGATION HELPERS
+    // =========================================================================
+
+    function syncSortOptionsForTab(tabName) {
+      const uncommentedOptBtn = document.querySelector('.sort-option-btn[data-sort-value="uncommented_first"]');
+      const hideUncommentedOption = tabName === 'reviews' || tabName === 'commented';
+
+      if (uncommentedOptBtn) {
+        uncommentedOptBtn.classList.toggle('hidden', hideUncommentedOption);
+      }
+
+      if (hideUncommentedOption && state.filters.sortBy === 'uncommented_first') {
+        setSortOption('newest', 'Reciente a antiguo', false);
+      }
+    }
+
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      state.paginationLimit = 10;
+
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        const isCurrent = btn.dataset.tab === tabName;
+        const isDeletedTab = btn.dataset.tab === 'deleted';
+
+        if (isCurrent) {
+          btn.classList.add('border-black', 'dark:border-white', 'text-black', 'dark:text-white', 'font-extrabold');
+          btn.classList.remove('border-transparent', 'text-neutral-600', 'dark:text-mist-300/75', 'font-medium');
+          if (isDeletedTab) btn.classList.remove('opacity-70');
+        } else {
+          btn.classList.remove('border-black', 'dark:border-white', 'text-black', 'dark:text-white', 'font-extrabold');
+          btn.classList.add('border-transparent', 'font-medium');
+          if (isDeletedTab) {
+            btn.classList.add('text-neutral-500', 'dark:text-mist-300/60', 'opacity-70');
+          } else {
+            btn.classList.add('text-neutral-600', 'dark:text-mist-300/75');
+          }
+        }
+      });
+
+      syncSortOptionsForTab(tabName);
+      renderAll();
+    }
+
+    function setSortOption(value, label, shouldRender = true) {
+      state.filters.sortBy = value;
+      state.paginationLimit = 10;
+
+      const hiddenInput = document.getElementById('sortSelect');
+      const labelEl = document.getElementById('sortDropdownLabel');
+      if (hiddenInput) hiddenInput.value = value;
+      if (labelEl) labelEl.textContent = label;
+
+      document.querySelectorAll('.sort-option-btn').forEach((btn) => {
+        const isSelected = btn.dataset.sortValue === value;
+        const isHidden = btn.classList.contains('hidden');
+        const checkIcon = btn.querySelector('.sort-check');
+        if (isSelected) {
+          btn.className = `${isHidden ? 'hidden ' : ''}sort-option-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-mist-400/25 text-black dark:text-white transition-all`;
+          if (checkIcon) checkIcon.classList.remove('hidden');
+        } else {
+          btn.className = `${isHidden ? 'hidden ' : ''}sort-option-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-black dark:text-white hover:bg-studio-lightWell dark:hover:bg-studio-darkWell transition-all`;
+          if (checkIcon) checkIcon.classList.add('hidden');
+        }
+      });
+
+      if (shouldRender) renderAll();
+    }
+
+    // =========================================================================
+    // INITIALIZATION & EVENT LISTENERS
+    // =========================================================================
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      // 1. Restore saved theme (dark by default)
+      const savedTheme = localStorage.getItem(STORAGE_KEYS.THEME);
+      if (savedTheme === 'light') {
+        document.documentElement.classList.remove('dark');
+      } else {
+        document.documentElement.classList.add('dark');
+      }
+
+      // 2. Restore GitHub config
+      try {
+        const savedConfig = localStorage.getItem(STORAGE_KEYS.GH_CONFIG);
+        if (savedConfig) {
+          const parsedCfg = JSON.parse(savedConfig);
+          state.config = {
+            owner: parsedCfg.owner || PERMANENT_REPO.owner,
+            repo: parsedCfg.repo || PERMANENT_REPO.repo,
+            branch: parsedCfg.branch || PERMANENT_REPO.branch,
+            path: parsedCfg.path || PERMANENT_REPO.path,
+            token: parsedCfg.token || ''
+          };
+        }
+      } catch (e) {
+        console.warn('Error leyendo configuración GitHub:', e);
+      }
+
+      // 3. Compute default editor hash & restore active editor session if present
+      await ensureDefaultSecurityHash();
+      if (sessionStorage.getItem(STORAGE_KEYS.EDITOR_ROLE) === 'editor') {
+        state.role = 'editor';
+      }
+
+      // 4. Initialize header UI & icons
+      updateGithubStatusUI();
+      updateRoleUI();
+      syncSortOptionsForTab(state.activeTab);
+      lucide.createIcons();
+
+      // 5. Responsive single-line header observer
+      syncHeaderCompactMode();
+      window.addEventListener('resize', syncHeaderCompactMode);
+      if ('ResizeObserver' in window) {
+        const ro = new ResizeObserver(() => syncHeaderCompactMode());
+        const headerInner = document.getElementById('headerInner');
+        if (headerInner) ro.observe(headerInner);
+      }
+
+      // 6. Top bar button listeners
+      document.getElementById('btnRoleSwitch').addEventListener('click', openRoleModal);
+      document.getElementById('btnOpenGithubModal').addEventListener('click', openGithubModal);
+      document.getElementById('btnOpenUploadModal').addEventListener('click', openUploadModal);
+      document.getElementById('btnOpenTagManager').addEventListener('click', () => openTagManagerModal(null));
+
+      document.getElementById('btnSyncNow').addEventListener('click', () => {
+        fetchManifestFromGitHub(false);
+      });
+
+      document.getElementById('btnToggleTheme').addEventListener('click', () => {
+        const isDark = document.documentElement.classList.toggle('dark');
+        localStorage.setItem(STORAGE_KEYS.THEME, isDark ? 'dark' : 'light');
+        showToast(isDark ? 'Modo Nocturno activado (Negro alto contraste)' : 'Modo Diurno activado (Blanco alto contraste)', 'info');
+        renderAll();
+      });
+
+      // 7. Navigation tab listeners
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      // 8. Custom sort dropdown menu listeners
+      const sortDropdownBtn = document.getElementById('sortDropdownBtn');
+      const sortDropdownMenu = document.getElementById('sortDropdownMenu');
+      const sortDropdownChevron = document.getElementById('sortDropdownChevron');
+
+      sortDropdownBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isHidden = sortDropdownMenu.classList.toggle('hidden');
+        sortDropdownBtn.setAttribute('aria-expanded', String(!isHidden));
+        sortDropdownChevron.classList.toggle('rotate-180', !isHidden);
+      });
+
+      document.querySelectorAll('.sort-option-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          setSortOption(btn.dataset.sortValue, btn.dataset.sortLabel, true);
+          sortDropdownMenu.classList.add('hidden');
+          sortDropdownBtn.setAttribute('aria-expanded', 'false');
+          sortDropdownChevron.classList.remove('rotate-180');
+        });
+      });
+
+      document.addEventListener('click', (e) => {
+        const wrapper = document.getElementById('sortDropdownWrapper');
+        if (wrapper && !wrapper.contains(e.target)) {
+          sortDropdownMenu.classList.add('hidden');
+          sortDropdownBtn.setAttribute('aria-expanded', 'false');
+          sortDropdownChevron.classList.remove('rotate-180');
+        }
+      });
+
+      // 9. Search input & pagination listeners
+      document.getElementById('searchInput').addEventListener('input', (e) => {
+        state.filters.searchQuery = e.target.value;
+        state.paginationLimit = 10;
+        renderAll();
+      });
+
+      document.getElementById('btnLoadMore').addEventListener('click', () => {
+        state.paginationLimit += 10;
+        renderAll();
+      });
+
+      // 10. GitHub configuration form submission
+      document.getElementById('githubForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        state.config = {
+          owner: document.getElementById('ghOwner').value.trim() || PERMANENT_REPO.owner,
+          repo: document.getElementById('ghRepo').value.trim() || PERMANENT_REPO.repo,
+          branch: document.getElementById('ghBranch').value.trim() || PERMANENT_REPO.branch,
+          path: document.getElementById('ghPath').value.trim() || PERMANENT_REPO.path,
+          token: document.getElementById('ghToken').value.trim()
+        };
+        state.githubSha = null;
+        localStorage.setItem(STORAGE_KEYS.GH_CONFIG, JSON.stringify(state.config));
+        setGithubPermissionAlert(false);
+        updateGithubStatusUI();
+
+        const ok = await fetchManifestFromGitHub(false);
+        if (ok) {
+          closeModal('githubModal');
+        }
+      });
+
+      // 11. WhatsApp .txt file dropzone & import confirmation
+      const dropZone = document.getElementById('dropZone');
+      const chatFileInput = document.getElementById('chatFileInput');
+
+      dropZone.addEventListener('click', () => chatFileInput.click());
+      chatFileInput.addEventListener('change', (e) => {
+        if (e.target.files && e.target.files[0]) {
+          handleChatFileSelected(e.target.files[0]);
+        }
+      });
+
+      dropZone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        dropZone.classList.add('border-black', 'dark:border-white', 'bg-mist-400/15');
+      });
+
+      dropZone.addEventListener('dragleave', () => {
+        dropZone.classList.remove('border-black', 'dark:border-white', 'bg-mist-400/15');
+      });
+
+      dropZone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropZone.classList.remove('border-black', 'dark:border-white', 'bg-mist-400/15');
+        if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+          handleChatFileSelected(e.dataTransfer.files[0]);
+        }
+      });
+
+      document.getElementById('btnConfirmImport').addEventListener('click', async () => {
+        if (!isEditorMode()) {
+          showToast('Acceso restringido: entra como Editor de vídeos para guardar Reels.', 'warning');
+          openRoleModal();
+          return;
+        }
+        if (state.pendingImportReels.length === 0) return;
+
+        const existingCodes = new Set(state.manifest.reels.map((r) => r.shortcode));
+        const uniqueNew = state.pendingImportReels.filter((r) => !existingCodes.has(r.shortcode));
+
+        if (uniqueNew.length === 0) {
+          closeModal('uploadModal');
+          showToast('Todos los Reels ya estaban guardados en la base de datos.', 'info');
+          return;
+        }
+
+        state.manifest.reels = [...uniqueNew, ...state.manifest.reels];
+        state.pendingImportReels = [];
+
+        closeModal('uploadModal');
+        renderAll();
+        await pushManifestToGitHub(`Importar ${uniqueNew.length} nuevos Reels desde chat de WhatsApp`, false);
+        showToast(`${uniqueNew.length} nuevos Reels añadidos a manifest.json.`, 'success');
+      });
+
+      // 12. Create new global tag form submission
+      document.getElementById('newTagForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!isEditorMode()) {
+          showToast('Modo Invitado: inicia sesión como Editor de vídeos para crear etiquetas.', 'warning');
+          openRoleModal();
+          return;
+        }
+
+        const nameInput = document.getElementById('newTagName');
+        const colorSelect = document.getElementById('newTagColor');
+        const label = nameInput.value.trim();
+        if (!label) return;
+
+        const slug = label
+          .toLowerCase()
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .replace(/[^a-z0-9]+/g, '-')
+          .replace(/^-|-$/g, '');
+
+        const tagId = slug || `tag-${Date.now()}`;
+        if (state.manifest.tags.some((t) => t.id === tagId || t.label.toLowerCase() === label.toLowerCase())) {
+          showToast('Ya existe una etiqueta con ese nombre.', 'warning');
+          return;
+        }
+
+        state.manifest.tags.push({
+          id: tagId,
+          label: label,
+          color: colorSelect.value || 'emerald'
+        });
+
+        nameInput.value = '';
+        const targetShortcode = state.pendingTagAssignShortcode;
+        state.pendingTagAssignShortcode = null;
+
+        if (targetShortcode) {
+          addTagToReel(targetShortcode, tagId);
+          closeModal('tagManagerModal');
+          showToast(`Etiqueta "${label}" creada y asignada al Reel.`, 'success');
+        } else {
+          renderTagManagerList();
+          renderAll();
+          queueGithubSync(`Crear etiqueta "${label}"`);
+          showToast(`Etiqueta "${label}" creada y guardada.`, 'success');
+        }
+      });
+
+      // 13. Editor role password login & password update listeners
+      document.getElementById('editorLoginForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const pwdInput = document.getElementById('editorPasswordInput');
+        const errEl = document.getElementById('editorLoginError');
+        const candidateHash = await sha256Hex(pwdInput.value.trim());
+
+        await ensureDefaultSecurityHash();
+        const expectedHash = state.manifest.security.editorPasswordHash || state.defaultPasswordHash;
+
+        if (candidateHash === expectedHash || candidateHash === state.defaultPasswordHash) {
+          state.role = 'editor';
+          sessionStorage.setItem(STORAGE_KEYS.EDITOR_ROLE, 'editor');
+          errEl.classList.add('hidden');
+          pwdInput.value = '';
+          updateRoleUI();
+          closeModal('roleModal');
+          renderAll();
+          showToast('Acceso desbloqueado como Editor de vídeos.', 'success');
+        } else {
+          errEl.classList.remove('hidden');
+        }
+      });
+
+      document.getElementById('changePasswordForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!isEditorMode()) return;
+        const newPwdInput = document.getElementById('newEditorPasswordInput');
+        const newPwd = newPwdInput.value.trim();
+        if (newPwd.length < 4) return;
+
+        const newHash = await sha256Hex(newPwd);
+        state.manifest.security = {
+          editorPasswordHash: newHash
+        };
+        newPwdInput.value = '';
+
+        await pushManifestToGitHub('Actualizar contraseña cifrada de Editor en manifest.json', false);
+        showToast('Contraseña de Editor actualizada y cifrada en manifest.json.', 'success');
+      });
+
+      // 14. Flush any pending background commits before closing tab
+      window.addEventListener('beforeunload', () => {
+        if (pendingSyncCommits.length > 0 && isGithubConfigured()) {
+          flushGithubSyncQueue();
+        }
+      });
+
+      // 15. Initial load of manifest.json
+      await fetchManifestFromGitHub(true);
+    });
+  </script>
+</body>
+</html>
