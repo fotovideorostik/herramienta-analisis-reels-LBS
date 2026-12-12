@@ -1,7 +1,7 @@
 {
   "version": "1.0",
   "studio": "Loza Barber Studio",
-  "lastUpdated": "2026-12-12T21:52:08.874Z",
+  "lastUpdated": "2026-12-12T21:52:26.765Z",
   "security": {
     "editorPasswordHash": "5398d733690ac405f1932b3660fa4f33278181cd3edd5408ace633eab7118073"
   },
@@ -18,6 +18,90 @@
     }
   ],
   "reels": [
+    {
+      "id": "reel_DWHkFtxD3N0",
+      "shortcode": "DWHkFtxD3N0",
+      "url": "https://www.instagram.com/reel/DWHkFtxD3N0/",
+      "sender": "Foto Vídeo Rostik",
+      "sharedAt": "2026-04-15T08:25:00.000Z",
+      "importedAt": "2026-12-12T21:52:25.152Z",
+      "comment": "",
+      "guestComment": "",
+      "tags": [],
+      "reviewed": false,
+      "likes": null,
+      "views": null
+    },
+    {
+      "id": "reel_DeHsm3aOVDp",
+      "shortcode": "DeHsm3aOVDp",
+      "url": "https://www.instagram.com/reel/DeHsm3aOVDp/",
+      "sender": "Hector Loza",
+      "sharedAt": "2026-11-17T18:16:00.000Z",
+      "importedAt": "2026-12-12T21:52:25.152Z",
+      "comment": "",
+      "guestComment": "",
+      "tags": [],
+      "reviewed": false,
+      "likes": null,
+      "views": null
+    },
+    {
+      "id": "reel_DfpsFd6uDDj",
+      "shortcode": "DfpsFd6uDDj",
+      "url": "https://www.instagram.com/reel/DfpsFd6uDDj/",
+      "sender": "Hector Loza",
+      "sharedAt": "2026-11-17T18:16:00.000Z",
+      "importedAt": "2026-12-12T21:52:25.152Z",
+      "comment": "",
+      "guestComment": "",
+      "tags": [],
+      "reviewed": false,
+      "likes": null,
+      "views": null
+    },
+    {
+      "id": "reel_Df2dbZbq9f9",
+      "shortcode": "Df2dbZbq9f9",
+      "url": "https://www.instagram.com/reel/Df2dbZbq9f9/",
+      "sender": "Hector Loza",
+      "sharedAt": "2026-11-17T18:17:00.000Z",
+      "importedAt": "2026-12-12T21:52:25.152Z",
+      "comment": "",
+      "guestComment": "",
+      "tags": [],
+      "reviewed": false,
+      "likes": null,
+      "views": null
+    },
+    {
+      "id": "reel_DfkiRJtMHSb",
+      "shortcode": "DfkiRJtMHSb",
+      "url": "https://www.instagram.com/reel/DfkiRJtMHSb/",
+      "sender": "Hector Loza",
+      "sharedAt": "2026-11-17T18:17:00.000Z",
+      "importedAt": "2026-12-12T21:52:25.152Z",
+      "comment": "",
+      "guestComment": "",
+      "tags": [],
+      "reviewed": false,
+      "likes": null,
+      "views": null
+    },
+    {
+      "id": "reel_De-BvFXypfK",
+      "shortcode": "De-BvFXypfK",
+      "url": "https://www.instagram.com/reel/De-BvFXypfK/",
+      "sender": "Hector Loza",
+      "sharedAt": "2026-11-17T18:17:00.000Z",
+      "importedAt": "2026-12-12T21:52:25.152Z",
+      "comment": "",
+      "guestComment": "",
+      "tags": [],
+      "reviewed": false,
+      "likes": null,
+      "views": null
+    },
     {
       "id": "reel_DfBV8l7xLml",
       "shortcode": "DfBV8l7xLml",
