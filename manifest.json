@@ -1,7 +1,7 @@
 {
   "version": "1.0",
   "studio": "Loza Barber Studio",
-  "lastUpdated": "2026-12-12T22:03:10.399Z",
+  "lastUpdated": "2026-12-12T22:03:12.635Z",
   "security": {
     "editorPasswordHash": "5398d733690ac405f1932b3660fa4f33278181cd3edd5408ace633eab7118073"
   },
@@ -285,11 +285,13 @@
       "importedAt": "2026-12-12T21:52:04.921Z",
       "comment": "edit sencillo Nestle Crunch - Purple rain, Before B/N con letras before en medio",
       "guestComment": "",
-      "tags": [],
+      "tags": [
+        "top-funnel"
+      ],
       "reviewed": true,
       "likes": null,
       "views": null,
-      "updatedAt": "2026-12-12T22:03:09.474Z"
+      "updatedAt": "2026-12-12T22:03:11.709Z"
     },
     {
       "id": "reel_Defx0yrte6k",
