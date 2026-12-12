@@ -1,7 +1,7 @@
 {
   "version": "1.0",
   "studio": "Loza Barber Studio",
-  "lastUpdated": "2026-12-12T21:54:59.174Z",
+  "lastUpdated": "2026-12-12T21:55:12.066Z",
   "security": {
     "editorPasswordHash": "5398d733690ac405f1932b3660fa4f33278181cd3edd5408ace633eab7118073"
   },
@@ -25,6 +25,11 @@
       "id": "mid-funnel",
       "label": "Mid funnel",
       "color": "sky"
+    },
+    {
+      "id": "bottom-funnel",
+      "label": "Bottom funnel",
+      "color": "purple"
     }
   ],
   "reels": [
@@ -305,12 +310,13 @@
       "guestComment": "",
       "tags": [
         "top-funnel",
-        "factible"
+        "factible",
+        "bottom-funnel"
       ],
       "reviewed": true,
       "likes": null,
       "views": null,
-      "updatedAt": "2026-12-12T21:54:58.261Z"
+      "updatedAt": "2026-12-12T21:55:11.150Z"
     }
   ]
 }
