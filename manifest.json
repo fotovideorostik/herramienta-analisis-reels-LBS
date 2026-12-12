@@ -1,7 +1,7 @@
 {
   "version": "1.0",
   "studio": "Loza Barber Studio",
-  "lastUpdated": "2026-12-12T22:03:35.888Z",
+  "lastUpdated": "2026-12-12T22:34:39.063Z",
   "security": {
     "editorPasswordHash": "5398d733690ac405f1932b3660fa4f33278181cd3edd5408ace633eab7118073"
   },
@@ -278,7 +278,7 @@
       "guestComment": "",
       "tags": [],
       "reviewed": false,
-      "likes": null,
+      "likes": 1,
       "views": null
     },
     {
