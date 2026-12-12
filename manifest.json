@@ -1,7 +1,7 @@
 {
   "version": "1.0",
   "studio": "Loza Barber Studio",
-  "lastUpdated": "2026-12-12T21:55:13.455Z",
+  "lastUpdated": "2026-12-12T21:55:50.476Z",
   "security": {
     "editorPasswordHash": "5398d733690ac405f1932b3660fa4f33278181cd3edd5408ace633eab7118073"
   },
@@ -292,12 +292,13 @@
       "sender": "Hector Loza",
       "sharedAt": "2026-11-25T19:23:00.000Z",
       "importedAt": "2026-12-12T21:52:04.921Z",
-      "comment": "",
+      "comment": "Viral hook, echar un ojo a la pagina viralhooks porque suele tener cosas guapas",
       "guestComment": "",
       "tags": [],
-      "reviewed": false,
+      "reviewed": true,
       "likes": null,
-      "views": null
+      "views": null,
+      "updatedAt": "2026-12-12T21:55:49.560Z"
     },
     {
       "id": "reel_Dfu3tYoBorg",
