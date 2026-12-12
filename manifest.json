@@ -1,7 +1,7 @@
 {
   "version": "1.0",
   "studio": "Loza Barber Studio",
-  "lastUpdated": "2026-12-12T22:03:12.635Z",
+  "lastUpdated": "2026-12-12T22:03:29.317Z",
   "security": {
     "editorPasswordHash": "5398d733690ac405f1932b3660fa4f33278181cd3edd5408ace633eab7118073"
   },
@@ -35,6 +35,11 @@
       "id": "humor",
       "label": "Humor",
       "color": "rose"
+    },
+    {
+      "id": "edit-musica",
+      "label": "Edit musica",
+      "color": "emerald"
     }
   ],
   "reels": [
@@ -286,12 +291,13 @@
       "comment": "edit sencillo Nestle Crunch - Purple rain, Before B/N con letras before en medio",
       "guestComment": "",
       "tags": [
-        "top-funnel"
+        "top-funnel",
+        "edit-musica"
       ],
       "reviewed": true,
       "likes": null,
       "views": null,
-      "updatedAt": "2026-12-12T22:03:11.709Z"
+      "updatedAt": "2026-12-12T22:03:28.395Z"
     },
     {
       "id": "reel_Defx0yrte6k",
