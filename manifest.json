@@ -1,7 +1,7 @@
 {
   "version": "1.0",
   "studio": "Loza Barber Studio",
-  "lastUpdated": "2026-12-12T21:55:52.331Z",
+  "lastUpdated": "2026-12-12T21:56:01.985Z",
   "security": {
     "editorPasswordHash": "5398d733690ac405f1932b3660fa4f33278181cd3edd5408ace633eab7118073"
   },
@@ -30,6 +30,11 @@
       "id": "bottom-funnel",
       "label": "Bottom funnel",
       "color": "purple"
+    },
+    {
+      "id": "humor",
+      "label": "Humor",
+      "color": "rose"
     }
   ],
   "reels": [
@@ -295,12 +300,13 @@
       "comment": "Viral hook, echar un ojo a la pagina viralhooks porque suele tener cosas guapas",
       "guestComment": "",
       "tags": [
-        "top-funnel"
+        "top-funnel",
+        "humor"
       ],
       "reviewed": true,
       "likes": null,
       "views": null,
-      "updatedAt": "2026-12-12T21:55:50.692Z"
+      "updatedAt": "2026-12-12T21:56:01.062Z"
     },
     {
       "id": "reel_Dfu3tYoBorg",
