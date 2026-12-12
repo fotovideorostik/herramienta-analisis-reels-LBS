@@ -5,8 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Loza Barber Studio — Análisis de Reels</title>
 
-  <!-- Vectorized LBS Monogram Favicon (Exact geometry + High-Contrast Black/White + Saturated Mist #89aeb5 border) -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='3' y='3' width='94' height='94' rx='22' fill='%23050505' stroke='%2389aeb5' stroke-width='5'/%3E%3Cg transform='translate(14 14) scale(0.72)' fill='%23ffffff' fill-rule='evenodd'%3E%3Cpath d='M80.8 0.5H64.5C50.2 0.5 42.6 8.2 41.8 19.5C41.4 24.4 42.8 27.6 44.5 29.5H63.8C59.4 26.5 57.6 23.2 58.3 19.2C59.0 16.2 61.8 15.5 65.8 15.5H77.6L80.8 0.5Z'/%3E%3Cpath d='M24.5 0.5H39.8L28.2 57.5H37.5L42.5 34.0H67.5C80.2 34.0 86.0 40.2 84.4 49.4C83.5 54.6 80.3 58.0 76.2 59.5C82.4 61.6 85.6 66.8 84.1 75.2C81.8 88.0 73.0 99.3 58.5 99.3H28.5L33.8 74.5H15.3L27.4 16.0H21.2L24.5 0.5ZM52.2 47.2L50.8 53.8H63.0C67.2 53.8 69.2 52.3 69.6 50.4C70.0 48.5 68.2 47.2 64.2 47.2H52.2ZM48.2 66.8L45.5 79.5H60.0C66.8 79.5 69.9 76.6 70.5 72.9C71.1 69.2 68.3 66.8 62.2 66.8H48.2Z'/%3E%3C/g%3E%3C/svg%3E" />
+  <!-- Loza Barber Studio PNG Favicon (LBS.png) -->
+  <link rel="icon" type="image/png" href="./LBS.png" />
+  <link rel="apple-touch-icon" href="./LBS.png" />
 
   <!-- Google Fonts: Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -167,11 +168,17 @@
     <div id="headerInner" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-16 gap-3">
 
-        <!-- Brand Logo (Vectorized LBS Monogram + High-Contrast Typography) -->
+        <!-- Brand Logo (LBS.png + High-Contrast Day/Night Adaptation + Fallback) -->
         <div id="headerBrand" class="flex items-center gap-3 min-w-0">
-          <div class="w-10 h-10 rounded-xl bg-black text-white dark:bg-white dark:text-black border border-mist-400/60 dark:border-mist-300/70 mist-cta-shadow flex items-center justify-center p-1.5 shrink-0 transition-colors">
-            <!-- Vectorized Loza Barber Studio Monogram (Exact match) -->
-            <svg viewBox="0 0 100 100" class="w-full h-full" fill="currentColor" fill-rule="evenodd" aria-label="Loza Barber Studio Logo">
+          <div class="w-10 h-10 rounded-xl bg-white text-black dark:bg-black dark:text-white border border-mist-400/70 dark:border-mist-300/60 mist-cta-shadow flex items-center justify-center p-1.5 shrink-0 overflow-hidden transition-colors">
+            <img
+              src="./LBS.png"
+              alt="Loza Barber Studio Logo"
+              class="w-full h-full object-contain dark:invert transition-all"
+              onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+            />
+            <!-- Fallback SVG if LBS.png is not yet present in directory -->
+            <svg viewBox="0 0 100 100" class="hidden w-full h-full" fill="currentColor" fill-rule="evenodd" aria-label="Loza Barber Studio Logo">
               <path d="M80.8 0.5H64.5C50.2 0.5 42.6 8.2 41.8 19.5C41.4 24.4 42.8 27.6 44.5 29.5H63.8C59.4 26.5 57.6 23.2 58.3 19.2C59.0 16.2 61.8 15.5 65.8 15.5H77.6L80.8 0.5Z" />
               <path d="M24.5 0.5H39.8L28.2 57.5H37.5L42.5 34.0H67.5C80.2 34.0 86.0 40.2 84.4 49.4C83.5 54.6 80.3 58.0 76.2 59.5C82.4 61.6 85.6 66.8 84.1 75.2C81.8 88.0 73.0 99.3 58.5 99.3H28.5L33.8 74.5H15.3L27.4 16.0H21.2L24.5 0.5ZM52.2 47.2L50.8 53.8H63.0C67.2 53.8 69.2 52.3 69.6 50.4C70.0 48.5 68.2 47.2 64.2 47.2H52.2ZM48.2 66.8L45.5 79.5H60.0C66.8 79.5 69.9 76.6 70.5 72.9C71.1 69.2 68.3 66.8 62.2 66.8H48.2Z" />
             </svg>
